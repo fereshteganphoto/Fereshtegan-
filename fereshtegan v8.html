@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///C:/Users/EMA/Downloads/fereshtegan_v6edit_1.html -->
+<html lang="fa" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>آتلیه فرشتگان - رزرو آنلاین</title>
+<style>
+:root {
+  --pink: #FF3399;
+  --blue: #02d1f0;
+  --blue-dark: #02d1f0;
+  --pink-light: #FF99CC;
+  --white: #ffffff;
+  --bg: #ffffff;
+  --text: #1a1a2e;
+  --gray: #666;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: Tahoma, 'Arial Unicode MS', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* OFFLINE */
+#offline-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.96); z-index: 9999;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px; color: #fff;
+  text-align: center; padding: 20px;
+}
+#offline-overlay.show { display: flex; }
+
+/* HEADER */
+header {
+  background: var(--pink); color: white;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 20px rgba(255,51,153,0.35);
+}
+.header-inner {
+  max-width: 900px; margin: 0 auto; padding: 13px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-icon { font-size: 1.9rem; }
+.logo-text h1 { font-size: 1.25rem; font-weight: 900; line-height: 1.2; }
+.logo-text p { font-size: 0.72rem; opacity: 0.9; }
+.header-contact { font-size: 0.82rem; text-align: left; }
+.header-contact a { color: white; text-decoration: none; display: block; }
+
+/* MAIN */
+main { flex: 1; max-width: 900px; margin: 0 auto; width: 100%; padding: 18px 14px; }
+
+/* STEPS BAR */
+.steps-bar { display: flex; gap: 5px; margin-bottom: 22px; overflow-x: auto; padding-bottom: 3px; }
+.step-dot {
+  flex: 1; min-width: 58px; padding: 7px 3px; text-align: center;
+  border-radius: 20px; font-size: 0.68rem; font-weight: 700;
+  background: #fff; border: 2px solid var(--pink-light);
+  color: var(--gray); transition: all 0.25s; white-space: nowrap;
+}
+.step-dot.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.step-dot.done { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+/* CARD */
+.card {
+  background: #fff; border: 2px solid var(--pink-light);
+  border-radius: 15px; padding: 22px; margin-bottom: 18px;
+  box-shadow: 0 3px 18px rgba(255,51,153,0.07);
+}
+.card-title {
+  font-size: 1.25rem; font-weight: 800; color: var(--blue);
+  margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+  border-bottom: 2px solid var(--pink-light); padding-bottom: 13px;
+}
+
+/* FORM */
+.form-group { margin-bottom: 15px; }
+.form-label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+.req { color: var(--pink); }
+.form-control {
+  width: 100%; padding: 11px 13px; border: 2px solid var(--pink-light);
+  border-radius: 9px; font-family: Tahoma, Arial, sans-serif;
+  font-size: 0.97rem; outline: none; transition: border-color 0.2s;
+  background: #fff; color: var(--text); -webkit-appearance: none;
+}
+.form-control:focus { border-color: var(--blue); }
+textarea.form-control { resize: vertical; min-height: 90px; }
+.date-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 9px; }
+
+/* RADIO */
+.radio-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 5px; }
+.radio-btn {
+  display: flex; align-items: center; gap: 7px; padding: 9px 16px;
+  border: 2px solid var(--pink-light); border-radius: 9px; cursor: pointer;
+  font-size: 0.92rem; font-weight: 600; transition: all 0.18s; background: #fff;
+}
+.radio-btn input { display: none; }
+.radio-btn.selected { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* BUTTONS */
+.btn {
+  padding: 13px 26px; border: none; border-radius: 11px;
+  font-family: Tahoma, Arial, sans-serif; font-size: 0.97rem; font-weight: 700;
+  cursor: pointer; transition: all 0.18s; display: inline-flex;
+  align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #02d1f0; }
+.btn-secondary { background: var(--pink); color: #fff; }
+.btn-secondary:hover { background: #e0007a; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-block { width: 100%; }
+.btn-sm { padding: 8px 15px; font-size: 0.82rem; }
+
+/* ALERTS */
+.alert {
+  padding: 13px 16px; border-radius: 9px; margin-bottom: 14px;
+  font-size: 0.88rem; font-weight: 500; display: flex; align-items: flex-start; gap: 9px;
+}
+.alert-error { background: #fef2f2; border: 2px solid #fecaca; color: #dc2626; }
+.alert-success { background: #f0fdf4; border: 2px solid #bbf7d0; color: #16a34a; }
+.alert-warning { background: #fffbeb; border: 2px solid #fde68a; color: #d97706; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 15px; }
+.hidden { display: none !important; }
+
+/* ===== STEP 0: STARS ===== */
+#step-0 {
+  position: fixed; inset: 0;
+  background: linear-gradient(135deg, #fff0f8 0%, #f0f4ff 100%);
+  z-index: 500; overflow-y: auto;
+  display: flex; align-items: flex-start; justify-content: center; padding: 18px 14px;
+}
+.star-card {
+  background: #fff; border: 3px solid var(--pink); border-radius: 22px;
+  padding: 28px 22px; max-width: 540px; width: 100%; margin: auto;
+  text-align: center; box-shadow: 0 18px 55px rgba(255,51,153,0.18);
+}
+.star-stars { font-size: 2.4rem; margin: 10px 0; letter-spacing: 4px; }
+.star-title { font-size: 1.5rem; font-weight: 900; color: var(--pink); margin-bottom: 9px; line-height: 1.4; }
+.star-subtitle { color: var(--text); font-size: 0.97rem; margin-bottom: 18px; line-height: 1.7; }
+.star-benefits {
+  background: linear-gradient(135deg, #fff0f8, #f0f4ff);
+  border-radius: 13px; padding: 16px; margin: 18px 0; text-align: right;
+}
+.star-benefits h3 { color: var(--blue); font-size: 1.05rem; margin-bottom: 11px; text-align: center; }
+.star-benefits li { list-style: none; padding: 5px 0; font-size: 0.92rem; border-bottom: 1px dashed var(--pink-light); }
+.star-steps { background: #f8f9ff; border-radius: 13px; padding: 16px; margin: 18px 0; text-align: right; }
+.star-steps h3 { color: var(--blue); font-size: 0.97rem; margin-bottom: 11px; text-align: center; }
+.star-steps li { list-style: none; padding: 5px 0; font-size: 0.88rem; color: var(--gray); }
+.discount-box {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  color: #fff; border-radius: 13px; padding: 18px; margin: 14px 0;
+  text-align: center; display: none;
+}
+.discount-box.show { display: block; }
+.discount-code {
+  font-size: 1.9rem; font-weight: 900; letter-spacing: 4px;
+  background: #fff; color: var(--blue); padding: 9px 18px;
+  border-radius: 9px; display: inline-block; margin: 9px 0;
+}
+.checkbox-wrap {
+  display: flex; align-items: center; gap: 11px; padding: 13px;
+  border: 2px solid var(--pink-light); border-radius: 11px; cursor: pointer;
+  margin: 14px 0; background: #fff8fc; transition: all 0.18s;
+}
+.checkbox-wrap:hover { border-color: var(--pink); }
+.checkbox-wrap input[type="checkbox"] { width: 21px; height: 21px; accent-color: var(--pink); flex-shrink: 0; }
+.checkbox-wrap span { font-size: 0.92rem; font-weight: 600; }
+
+/* ===== VPN WARNING ===== */
+#vpn-warning {
+  position: fixed; inset: 0; z-index: 510;
+  background: linear-gradient(135deg, #fff8f0 0%, #fff0f8 100%);
+  display: none; align-items: center; justify-content: center;
+  padding: 18px; overflow-y: auto;
+}
+#vpn-warning.show { display: flex; }
+.vpn-card {
+  background: #fff; border: 3px solid var(--warning);
+  border-radius: 22px; padding: 32px 24px; max-width: 480px; width: 100%;
+  text-align: center; box-shadow: 0 18px 55px rgba(245,158,11,0.2); margin: auto;
+}
+.vpn-icon { font-size: 3.5rem; margin-bottom: 14px; }
+.vpn-title { font-size: 1.35rem; font-weight: 900; color: var(--warning); margin-bottom: 14px; line-height: 1.5; }
+.vpn-body {
+  background: #fffbeb; border: 2px solid #fde68a; border-radius: 13px;
+  padding: 18px; margin: 18px 0; font-size: 0.97rem; line-height: 1.9;
+  color: #92400e; text-align: right;
+}
+
+/* ===== WELCOME PAGE ===== */
+#welcome-page {
+  position: fixed; inset: 0; background: #fff; z-index: 450;
+  overflow-y: auto; display: none; flex-direction: column;
+}
+#welcome-page.show { display: flex; }
+.welcome-header {
+  background: var(--pink); color: #fff; padding: 22px 18px; text-align: center;
+}
+.welcome-header .w-icon { font-size: 2.8rem; margin-bottom: 7px; }
+.welcome-header h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 4px; }
+.welcome-header p { font-size: 0.88rem; opacity: 0.92; }
+.welcome-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 13px; padding: 18px; max-width: 580px; margin: 0 auto; width: 100%;
+}
+.welcome-btn {
+  background: var(--blue); color: #fff; border: none;
+  border-radius: 15px; padding: 20px 10px; text-align: center;
+  cursor: pointer; font-family: Tahoma, Arial, sans-serif;
+  font-size: 0.92rem; font-weight: 700; transition: all 0.2s;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 9px; text-decoration: none; line-height: 1.4;
+}
+.welcome-btn:hover { background: #02d1f0; transform: translateY(-2px); }
+.welcome-btn.pink { background: var(--pink); }
+.welcome-btn.pink:hover { background: #e0007a; }
+.welcome-btn .wi { font-size: 2.1rem; }
+.welcome-stats {
+  background: #f9f0f5; border-top: 2px solid var(--pink-light);
+  padding: 18px; text-align: center; margin-top: auto;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 9px; max-width: 580px; margin: 0 auto 9px;
+}
+.stat-item {
+  text-align: center; padding: 11px 6px;
+  border: 2px solid var(--pink-light); border-radius: 11px; background: #fff;
+}
+.stat-num { font-size: 1.35rem; font-weight: 900; color: var(--blue); }
+.stat-lbl { font-size: 0.68rem; color: var(--gray); margin-top: 2px; }
+
+/* ===== MODALS ===== */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  z-index: 600; display: none; align-items: flex-start;
+  justify-content: center; padding: 18px; overflow-y: auto;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: #fff; border-radius: 18px; padding: 22px;
+  max-width: 460px; width: 100%; margin: auto;
+  border: 2px solid var(--pink-light);
+}
+.modal-title {
+  font-size: 1.15rem; font-weight: 800; color: var(--blue);
+  margin-bottom: 15px; border-bottom: 2px solid var(--pink-light);
+  padding-bottom: 11px; display: flex; align-items: center; gap: 8px;
+}
+.modal-close {
+  background: none; border: none; font-size: 1.3rem;
+  cursor: pointer; margin-right: auto; color: var(--gray); line-height: 1;
+}
+.social-link {
+  display: flex; align-items: center; gap: 11px; padding: 11px 15px;
+  background: #f9f0f5; border: 2px solid var(--pink-light); border-radius: 11px;
+  text-decoration: none; color: var(--text); margin-bottom: 9px;
+  font-weight: 600; font-size: 0.92rem; transition: all 0.18s;
+}
+.social-link:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+.social-link .s-icon { font-size: 1.45rem; }
+.nav-link {
+  display: flex; align-items: center; gap: 11px; padding: 11px 15px;
+  background: var(--blue); color: #fff; border-radius: 11px;
+  text-decoration: none; font-weight: 600; font-size: 0.92rem;
+  margin-bottom: 9px; transition: all 0.18s;
+}
+.nav-link:hover { background: var(--pink); }
+
+/* ===== RULES ===== */
+.rules-box {
+  height: 300px; overflow-y: scroll; border: 2px solid var(--pink-light);
+  border-radius: 11px; padding: 15px; font-size: 0.84rem;
+  line-height: 1.95; background: #fafafa; color: #333;
+}
+.rules-box ol { padding-right: 18px; }
+.rules-box li { margin-bottom: 9px; }
+
+/* ===== CALENDAR ===== */
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+.cal-header h3 { font-size: 1.05rem; font-weight: 700; color: var(--blue); }
+.cal-nav {
+  background: none; border: 2px solid var(--blue); color: var(--blue);
+  width: 35px; height: 35px; border-radius: 8px; cursor: pointer;
+  font-size: 1rem; font-weight: 700; transition: all 0.18s;
+}
+.cal-nav:hover { background: var(--blue); color: #fff; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-day-name { text-align: center; font-size: 0.73rem; font-weight: 700; color: var(--pink); padding: 5px 0; }
+.cal-day {
+  text-align: center; padding: 9px 3px; border-radius: 7px;
+  font-size: 0.82rem; cursor: pointer; border: 2px solid transparent;
+  transition: all 0.18s; position: relative; background: #fff;
+}
+.cal-day:hover:not(.disabled):not(.empty) { border-color: var(--blue); background: #f0f8ff; }
+.cal-day.empty { background: transparent; cursor: default; }
+.cal-day.disabled { color: #ccc; cursor: not-allowed; background: #f5f5f5; }
+.cal-day.selected { background: var(--blue); color: #fff; border-color: var(--blue); }
+.cal-day.has-reserved { background: #fff8dc; border-color: var(--warning); }
+.cal-day .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+}
+.dot-confirmed { background: var(--success); }
+.dot-pending { background: var(--warning); }
+
+/* ===== TIME SLOTS ===== */
+.time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+.time-slot {
+  padding: 9px 5px; text-align: center; border-radius: 9px;
+  font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  border: 2px solid var(--blue); background: #fff; color: var(--blue); transition: all 0.18s;
+}
+.time-slot:hover:not(.occupied) { background: var(--blue); color: #fff; }
+.time-slot.selected { background: var(--blue); color: #fff; }
+.time-slot.occupied { cursor: not-allowed; }
+.time-slot.occupied.confirmed { background: #dcfce7; border-color: var(--success); color: #16a34a; }
+.time-slot.occupied.pending { background: #fef9c3; border-color: var(--warning); color: #92400e; }
+
+/* ===== VIP ===== */
+.vip-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px; background: linear-gradient(135deg,#fff8f0,#fff0f8);
+  border: 2px solid #ffcc88; border-radius: 11px; margin: 13px 0;
+}
+.vip-label { font-size: 0.88rem; font-weight: 600; }
+.switch { position: relative; display: inline-block; width: 50px; height: 27px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: #ccc; border-radius: 27px; cursor: pointer; transition: 0.3s; }
+.slider:before {
+  content: ""; position: absolute; height: 19px; width: 19px;
+  right: 4px; bottom: 4px; background: #fff; border-radius: 50%; transition: 0.3s;
+}
+input:checked + .slider { background: var(--pink); }
+input:checked + .slider:before { transform: translateX(-23px); }
+
+/* ===== PRICE ===== */
+.price-box {
+  background: linear-gradient(135deg, var(--blue), #02d1f0);
+  color: #fff; border-radius: 13px; padding: 16px; margin: 14px 0; text-align: center;
+}
+.price-original { font-size: 0.88rem; text-decoration: line-through; opacity: 0.7; }
+.price-final { font-size: 1.9rem; font-weight: 900; margin: 4px 0; }
+.price-note { font-size: 0.78rem; opacity: 0.82; }
+.discount-row { display: flex; gap: 8px; }
+.discount-row .form-control { flex: 1; }
+
+/* ===== PAYMENT ===== */
+.payment-card {
+  background: #fff8f0; border: 2px solid #ffcc88; border-radius: 13px; padding: 16px; margin: 13px 0;
+}
+.card-number {
+  font-size: 1.25rem; font-weight: 900; letter-spacing: 3px; color: var(--blue);
+  text-align: center; padding: 9px; background: #fff; border-radius: 9px;
+  border: 2px dashed var(--blue); cursor: pointer; margin: 9px 0; direction: ltr;
+}
+.receipt-tabs { display: flex; gap: 7px; margin-bottom: 11px; }
+.tab-btn {
+  flex: 1; padding: 9px; border: 2px solid var(--pink-light); border-radius: 9px;
+  background: #fff; cursor: pointer; font-family: Tahoma, Arial, sans-serif;
+  font-size: 0.82rem; font-weight: 600; transition: all 0.18s;
+}
+.tab-btn.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+/* ===== SUCCESS ===== */
+.success-card { text-align: center; padding: 35px 22px; }
+.success-icon { font-size: 4.5rem; margin-bottom: 14px; }
+.success-title { font-size: 1.7rem; font-weight: 900; color: var(--success); margin-bottom: 14px; }
+.success-info {
+  background: #f0fdf4; border: 2px solid #bbf7d0;
+  border-radius: 13px; padding: 18px; text-align: right; margin: 18px 0;
+}
+.success-info p { padding: 7px 0; border-bottom: 1px dashed #bbf7d0; font-size: 0.92rem; }
+.success-info p:last-child { border-bottom: none; }
+.success-info strong { color: var(--blue); }
+
+/* ===== ADMIN ===== */
+#admin-panel { display: none; }
+.admin-wrap { max-width: 900px; margin: 0 auto; padding: 18px 14px; flex: 1; }
+.admin-header {
+  background: var(--blue-dark); color: #fff; padding: 15px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-radius: 13px; margin-bottom: 18px;
+}
+.admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 18px; }
+.stat-box { background: #fff; border: 2px solid var(--pink-light); border-radius: 11px; padding: 14px; text-align: center; }
+.stat-num-big { font-size: 1.9rem; font-weight: 900; color: var(--blue); }
+.stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 3px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+th { background: var(--blue); color: #fff; padding: 11px 9px; text-align: right; font-weight: 700; white-space: nowrap; }
+td { padding: 9px; border-bottom: 1px solid #f0e0ea; white-space: nowrap; }
+tr:hover td { background: #fff0f8; }
+.badge { padding: 3px 9px; border-radius: 20px; font-size: 0.73rem; font-weight: 700; display: inline-block; }
+.badge-confirmed { background: #dcfce7; color: #16a34a; }
+.badge-pending { background: #fef9c3; color: #92400e; }
+
+/* ===== PAGE STICKY HEADER ===== */
+.page-sticky-header {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--pink); color: #fff;
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 16px;
+  box-shadow: 0 3px 14px rgba(255,51,153,0.3);
+}
+.page-sticky-header .ph-logo { font-size: 1.5rem; }
+.page-sticky-header .ph-title { font-size: 1rem; font-weight: 800; flex: 1; }
+.page-sticky-header .ph-home {
+  background: rgba(255,255,255,0.22); border: none; color: #fff;
+  border-radius: 9px; padding: 7px 13px; cursor: pointer;
+  font-family: Tahoma, Arial, sans-serif; font-size: 0.88rem;
+  font-weight: 700; transition: background 0.18s; display: flex; align-items: center; gap: 5px;
+}
+.page-sticky-header .ph-home:hover { background: rgba(255,255,255,0.38); }
+
+/* ===== PRICE LIST PAGE ===== */
+#pricelist-page {
+  position: fixed; inset: 0; background: #fff; z-index: 460;
+  display: none; flex-direction: column; overflow-y: auto;
+}
+#pricelist-page.show { display: flex; }
+.pricelist-wrap { max-width: 700px; margin: 0 auto; width: 100%; padding: 18px 14px; }
+.pricelist-table-wrap { overflow-x: auto; }
+.pricelist-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.pricelist-table th {
+  background: var(--blue); color: #fff; padding: 12px 10px;
+  text-align: center; font-weight: 700; white-space: nowrap;
+}
+.pricelist-table td {
+  padding: 11px 10px; border-bottom: 1px solid var(--pink-light);
+  text-align: center; font-weight: 600;
+}
+.pricelist-table tr:hover td { background: #fff0f8; }
+.pricelist-table .size-col { font-weight: 700; color: var(--blue); direction: ltr; }
+.price-cell-input {
+  width: 100%; border: 1px solid #ddd; border-radius: 6px;
+  padding: 5px 7px; font-family: Tahoma, Arial, sans-serif;
+  font-size: 0.82rem; text-align: center; background: #fff;
+}
+.price-cell-input:focus { border-color: var(--blue); outline: none; }
+.price-display { color: var(--text); }
+.price-empty { color: #bbb; font-size: 0.78rem; }
+
+/* ===== FILE RECEIPT PAGE ===== */
+#filerequest-page {
+  position: fixed; inset: 0; background: #fff; z-index: 460;
+  display: none; flex-direction: column; overflow-y: auto;
+}
+#filerequest-page.show { display: flex; }
+.filerequest-wrap { max-width: 560px; margin: 0 auto; width: 100%; padding: 18px 14px; }
+.condition-item {
+  display: flex; align-items: center; gap: 11px; padding: 14px 15px;
+  border: 2px solid var(--pink-light); border-radius: 13px; margin-bottom: 11px;
+  background: #fff8fc; cursor: pointer; transition: all 0.18s;
+}
+.condition-item:hover { border-color: var(--blue); }
+.condition-item.checked { border-color: var(--success); background: #f0fdf4; }
+.condition-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--success); flex-shrink: 0; }
+.condition-item .cond-text { flex: 1; font-size: 0.9rem; font-weight: 600; line-height: 1.6; }
+.condition-item .cond-link {
+  font-size: 0.78rem; color: var(--blue); text-decoration: none; display: block; margin-top: 3px;
+}
+.file-confirm-box {
+  background: #f0fdf4; border: 2px solid #bbf7d0;
+  border-radius: 15px; padding: 22px; text-align: center; display: none;
+}
+.file-confirm-box.show { display: block; }
+.file-confirm-box .fc-icon { font-size: 3rem; margin-bottom: 11px; }
+.file-confirm-box .fc-title { font-size: 1.2rem; font-weight: 900; color: var(--success); margin-bottom: 14px; }
+.file-confirm-box .fc-body {
+  background: #fff; border: 2px solid #bbf7d0; border-radius: 11px;
+  padding: 16px; font-size: 0.92rem; line-height: 2; text-align: right; margin-bottom: 14px; color: var(--text);
+}
+.file-confirm-box .fc-link {
+  display: inline-block; background: var(--blue); color: #fff;
+  padding: 11px 22px; border-radius: 11px; text-decoration: none;
+  font-weight: 700; font-size: 0.92rem; margin-top: 7px;
+}
+
+/* ===== FOOTER ===== */
+footer { background: var(--blue-dark); color: #fff; padding: 28px 18px 18px; margin-top: auto; }
+.footer-inner { max-width: 900px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 22px; margin-bottom: 18px; }
+.footer-section h4 {
+  font-size: 0.92rem; font-weight: 700; color: var(--pink-light);
+  margin-bottom: 11px; padding-bottom: 7px;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+.footer-link {
+  display: flex; align-items: center; gap: 7px;
+  color: rgba(255,255,255,0.85); text-decoration: none;
+  padding: 4px 0; font-size: 0.82rem; transition: color 0.18s;
+}
+.footer-link:hover { color: var(--pink-light); }
+.footer-bottom {
+  text-align: center; padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  font-size: 0.77rem; color: rgba(255,255,255,0.55);
+}
+.footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; margin-right: 9px; }
+.footer-bottom a:hover { color: #fff; }
+
+/* ROW GAP */
+.gap-row { display: flex; gap: 11px; }
+.spinner {
+  width: 34px; height: 34px; border: 4px solid var(--pink-light);
+  border-top-color: var(--pink); border-radius: 50%;
+  animation: spin 0.8s linear infinite; margin: 18px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  .date-row { grid-template-columns: 1fr; }
+  .admin-stats { grid-template-columns: repeat(2,1fr); }
+  .time-grid { grid-template-columns: repeat(2,1fr); }
+  .welcome-grid { gap: 10px; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .welcome-btn { padding: 15px 8px; font-size: 0.85rem; }
+  .welcome-btn .wi { font-size: 1.9rem; }
+}
+</style>
+</head>
+<body>
+<!-- DIAG OVERLAY -->
+<div id="diag-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:99999;align-items:center;justify-content:center;padding:18px;flex-direction:column"><div style="background:#fff;border-radius:16px;padding:24px;max-width:500px;width:100%;font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right"><h3 style="color:#e00;margin-bottom:12px;font-size:1.1rem">⚠️ تشخیص مشکل اتصال</h3><div id="diag-content" style="font-size:0.85rem;line-height:2.2"></div><button onclick="document.getElementById(&#39;diag-overlay&#39;).style.display=&#39;none&#39;" style="margin-top:14px;padding:10px 20px;background:#02d1f0;color:#fff;border:none;border-radius:9px;cursor:pointer;font-family:Tahoma,Arial,sans-serif;font-size:0.9rem;width:100%">بستن و ادامه</button></div></div>
+
+<!-- OFFLINE OVERLAY -->
+<div id="offline-overlay">
+  <div style="font-size:70px">📡</div>
+  <h2 style="font-size:1.7rem;color:var(--pink)">اتصال اینترنت قطع است</h2>
+  <p style="color:#ccc;max-width:380px">برای استفاده از آتلیه فرشتگان اتصال اینترنت الزامی است.</p>
+  <button class="btn btn-secondary" onclick="checkOnline()">🔄 تلاش مجدد</button>
+</div>
+
+<!-- ===== VPN WARNING ===== -->
+<div id="vpn-warning">
+  <div class="vpn-card">
+    <div class="vpn-icon">⚠️</div>
+    <div class="vpn-title">⚠️ توجه ⚠️</div>
+    <div class="vpn-body">
+      برای رزرو نوبت و استفاده از برخی پیام‌رسان‌ها، فیلترشکن خود را روشن کنید.<br><br>
+ از همراهی شما سپاسگذاریم ❤️
+    </div>
+    <button class="btn btn-primary btn-block" onclick="dismissVpnWarning()" style="font-size:1rem;padding:15px">
+      متوجه شدم، وارد می‌شوم
+    </button>
+  </div>
+</div>
+
+<!-- ===== STEP 0: STARS ===== -->
+<div id="step-0">
+  <div class="star-card">
+    <div class="star-stars">⭐⭐⭐⭐⭐</div>
+    <div class="star-title">✨ به آتلیه فرشتگان خوش آمدید ✨</div>
+    <p class="star-subtitle"> هر زمان که خواستید رو به دوربین لبخند بزنید.</p>
+    <div class="star-benefits">
+      <h3>⭐ با دادن ۵ ستاره ، از تخفیف (10 الی 50 درصدی) ویژه بهره‌مند شوید!</h3>
+      <ul>
+        <li>🎁 تخفیف ۱۰٪ اولین رزرو</li>
+        <li>🎁 کد تخفیف اختصاصی برای شما</li>
+        <li>🎁 اولویت در انتخاب ساعت و تاریخ</li>
+      </ul>
+    </div>
+    <div class="star-steps">
+      <h3>📝 فقط کافیست:</h3>
+      <ol style="padding-right:18px">
+        <li>روی دکمه پایین کلیک کنید (تب جدید باز می‌شود)</li>
+        <li>به آتلیه فرشتگان ۵ ستاره بدهید</li>
+        <li>یک نظر زیبا برای ما بنویسید</li>
+        <li>به این صفحه برگردید و تیک بزنید</li>
+      </ol>
+    </div>
+    <p style="color:var(--pink);font-weight:700;font-size:0.88rem"> Fereshtegan Photo Baby </p>
+    <a href="https://www.google.com/search?q=fereshtegan+photography+%D8%A7%D8%AA%D9%84%DB%8C%D9%87+%D9%81%D8%B1%D8%B4%D8%AA%DA%AF%D8%A7%D9%86+reviews" target="_blank" rel="noopener" class="btn btn-secondary btn-block mt-2" id="google-map-link" onclick="onGoogleMapLinkClick()">
+      📱  ثبت ۵ ستاره و دریافت تخفیف
+    </a>
+    <label class="checkbox-wrap mt-2" id="star-check-wrap" style="opacity:0.5;pointer-events:none;cursor:not-allowed" title="ابتدا روی لینک کلیک کنید">
+      <input type="checkbox" id="star-check" onchange="onStarCheck()" disabled="">
+      <span id="star-check-label">⚠️ ابتدا روی لینک کلیک کنید</span>
+    </label>
+    <button class="btn btn-primary btn-block" id="get-discount-btn" disabled="" onclick="getDiscount()">
+      🎁 دریافت کد تخفیف ۱۰٪
+    </button>
+    <div class="discount-box" id="discount-reveal">
+      <p style="font-size:0.97rem;margin-bottom:7px">🎉 کد تخفیف اختصاصی شما:</p>
+      <div class="discount-code" id="discount-code-text">FERESHTE10</div>
+      <p style="font-size:0.82rem;opacity:0.85;margin-top:5px">این کد ۱۰٪ تخفیف در اولین رزرو به شما می‌دهد</p>
+      <button class="btn btn-secondary mt-2" style="width:100%" onclick="showVpnThenWelcome()">🚀 ادامه</button>
+    </div>
+    <button class="btn mt-2" style="background:transparent;color:var(--gray);font-size:0.82rem;width:100%;border:2px dashed #ddd" onclick="showWelcomePage()">
+      رد کردن (بدون تخفیف)
+    </button>
+  </div>
+</div>
+
+<!-- ===== WELCOME PAGE ===== -->
+<div id="welcome-page">
+  <div class="page-sticky-header">
+    <span class="ph-logo">📸</span>
+    <span class="ph-title"> Fereshtegan Photo BABY </span>
+    <button class="ph-home" onclick="showWelcomePage()">🏠 صفحه نخست / بازگشت</button>
+  </div>
+  <div class="welcome-header">
+    <div class="w-icon">📸</div>
+    <h2>آتلیه فرشتگان</h2>
+    <p>خوش آمدید</p>
+    <p style="margin-top:7px;font-size:0.97rem;font-weight:700;opacity:1;color:#fff0f8">📸 دنیای کودکانتان را با ما به تصویر بکشید</p>
+  </div>
+  <div class="welcome-grid">
+    <button class="welcome-btn" onclick="openModal(&#39;modal-samples&#39;)">
+      <span class="wi">🖼️</span>نمونه کار
+    </button>
+    <button class="welcome-btn pink" onclick="startReservation()">
+      <span class="wi">📅</span>رزرو نوبت
+    </button>
+    <button class="welcome-btn" onclick="openModal(&#39;modal-address&#39;)">
+      <span class="wi">📍</span>آدرس و مسیریاب
+    </button>
+    <button class="welcome-btn pink" onclick="openPricelist()">
+      <span class="wi">📋</span>نرخنامه
+    </button>
+    <button class="welcome-btn" onclick="openFileRequest()">
+      <span class="wi">📸</span>دریافت فایل عکس
+    </button>
+    <button class="welcome-btn pink" onclick="openModal(&#39;modal-about&#39;)">
+      <span class="wi">ℹ️</span>درباره آتلیه
+    </button>
+    <button class="welcome-btn" onclick="openModal(&#39;modal-contact&#39;)">
+      <span class="wi">📞</span>تماس با ما
+    </button>
+    <button class="welcome-btn pink" onclick="goToAdminLogin()">
+      <span class="wi">⚙️</span>پنل مدیریت
+    </button>
+  </div>
+  <div class="welcome-stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num" id="stat-today-v">۱۱</div>
+        <div class="stat-lbl">بازدید امروز</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="stat-month-v">۵۸</div>
+        <div class="stat-lbl">بازدید ماه</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="stat-total-v">۵۵</div>
+        <div class="stat-lbl">کل بازدید</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="stat-res-v">۹</div>
+        <div class="stat-lbl">  رزروها</div>
+      </div>
+    </div>
+    <p style="font-size:0.72rem;color:var(--gray)">Fereshtegan 09103152393</p>
+  </div>
+</div>
+
+<!-- MODAL: SAMPLES -->
+<div class="modal-overlay" id="modal-samples" onclick="modalOverlayClick(event,this)">
+  <div class="modal-box">
+    <div class="modal-title">🖼️ نمونه کار <button class="modal-close" onclick="closeModal(&#39;modal-samples&#39;)">✕</button></div>
+    <p style="color:var(--gray);font-size:0.88rem;margin-bottom:14px">نمونه کارهای آتلیه فرشتگان را در شبکه‌های اجتماعی ببینید:</p>
+    <a href="https://www.instagram.com/Fereshteganphoto/" target="_blank" class="social-link">
+      <span class="s-icon">✳️</span>اینستاگرام<span style="margin-right:auto;font-size:0.78rem;opacity:0.7">id: @Fereshteganphoto</span>
+    </a>
+    <a href="https://whatsapp.com/channel/0029Vai9qLL8vd1Z1PNogl1N" target="_blank" class="social-link">
+      <span class="s-icon">✳️</span>واتساپ
+    </a>
+    <a href="https://eitaa.com/Fereshteganphoto" target="_blank" class="social-link">
+      <span class="s-icon">✳️</span>ایتا
+    </a>
+    <a href="https://rubika.ir/fereshteganphoto" target="_blank" class="social-link">
+      <span class="s-icon">✳️</span>روبیکا
+    </a>
+    <a href="https://ble.ir/fereshteganphoto" target="_blank" class="social-link">
+      <span class="s-icon">✳️</span>بله
+    </a>
+    <a href="https://t.me/fereshteganphoto1" target="_blank" class="social-link">
+      <span class="s-icon">✳️</span>تلگرام
+    </a>
+    <a href="https://rubika.ir/page/Fereshteganphoto1" target="_blank" class="social-link">
+      <span class="s-icon">✳️</span>روبینو
+    </a>
+  </div>
+</div>
+
+<!-- MODAL: ADDRESS -->
+<div class="modal-overlay" id="modal-address" onclick="modalOverlayClick(event,this)">
+  <div class="modal-box">
+    <div class="modal-title">📍 آدرس و مسیریاب <button class="modal-close" onclick="closeModal(&#39;modal-address&#39;)">✕</button></div>
+    <div style="background:#f9f0f5;border:2px solid var(--pink-light);border-radius:11px;padding:15px;margin-bottom:15px;line-height:1.95;font-size:0.92rem;text-align:center">
+      📌 اصفهان، خمینی‌شهر، میدان امام<br>
+      <strong>خیابان امام شمالی، جنب مسجد هاشمیه</strong><br>
+      <strong style="color:var(--pink);font-size:1.05rem">آتلیه فرشتگان</strong>
+    </div>
+    <p style="font-weight:700;color:var(--blue);margin-bottom:11px">🧭 انتخاب اپلیکیشن مسیریاب:</p>
+    <a href="https://nshn.ir/a3QbZ6lAGxT6Gx" target="_blank" class="nav-link"><span>📌</span>نشان (نقشه ایرانی)</a>
+    <a href="https://balad.ir/p/4vIQQjAJq48cqs" target="_blank" class="nav-link"><span>🗺️</span>بلد</a>
+    <a href="https://www.google.com/maps/search/%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86+%D8%AE%D9%85%DB%8C%D9%86%DB%8C+%D8%B4%D9%87%D8%B1+%D9%85%DB%8C%D8%AF%D8%A7%D9%86+%D8%A7%D9%85%D8%A7%D9%85+%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86+%D8%A7%D9%85%D8%A7%D9%85+%D8%B4%D9%85%D8%A7%D9%84%DB%8C+%D8%A2%D8%AA%D9%84%DB%8C%D9%87+%D9%81%D8%B1%D8%B4%D8%AA%DA%AF%D8%A7%D9%86" target="_blank" class="nav-link"><span>🌐</span>گوگل مپ</a>
+  </div>
+</div>
+
+<!-- MODAL: ABOUT -->
+<div class="modal-overlay" id="modal-about" onclick="modalOverlayClick(event,this)">
+  <div class="modal-box">
+    <div class="modal-title">ℹ️ درباره آتلیه <button class="modal-close" onclick="closeModal(&#39;modal-about&#39;)">✕</button></div>
+    <div style="text-align:center;background:linear-gradient(135deg,#fff0f8,#f0f4ff);border-radius:11px;padding:15px;margin-bottom:13px">
+      <div style="font-size:2.4rem;margin-bottom:5px">📸</div>
+      <div style="font-size:1.15rem;font-weight:900;color:var(--pink)">آتلیه فرشتگان</div>
+      <div style="font-size:0.82rem;color:var(--gray)">تأسیس ۱۳۹۲</div>
+    </div>
+    <ul style="list-style:none;padding:0;line-height:1.95;font-size:0.88rem">
+      <li style="padding:7px 0;border-bottom:1px dashed var(--pink-light)">🧒 عکاسی کودک و نوزاد</li>
+      <li style="padding:7px 0;border-bottom:1px dashed var(--pink-light)">🤰 عکاسی بارداری</li>
+      <li style="padding:7px 0;border-bottom:1px dashed var(--pink-light)">👨‍👩‍👧 عکاسی خانوادگی</li>
+      <li style="padding:7px 0;border-bottom:1px dashed var(--pink-light)">✅ بدون ورودی </li>
+      <li style="padding:7px 0;border-bottom:1px dashed var(--pink-light)">📷 بدون محدودیت تعداد عکس</li>
+      <li style="padding:7px 0">🏫 همکاری با مهدکودک‌ها و مراکز آموزشی</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MODAL: CONTACT -->
+<div class="modal-overlay" id="modal-contact" onclick="modalOverlayClick(event,this)">
+  <div class="modal-box">
+    <div class="modal-title">📞 تماس با ما <button class="modal-close" onclick="closeModal(&#39;modal-contact&#39;)">✕</button></div>
+    <div style="text-align:center;padding:18px">
+      <div style="font-size:2.9rem;margin-bottom:11px">📱</div>
+      <p style="font-size:0.97rem;color:var(--gray);margin-bottom:13px">برای رزرو و اطلاعات بیشتر تماس بگیرید:</p>
+      <a href="tel:09103152393" style="display:inline-block;background:var(--blue);color:#fff;padding:15px 30px;border-radius:15px;font-size:1.45rem;font-weight:900;text-decoration:none;letter-spacing:2px;direction:ltr">
+        09103152393
+      </a>
+      <p style="font-size:0.78rem;color:var(--gray);margin-top:9px">با کلیک روی شماره، تماس مستقیم برقرار می‌شود</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRICELIST PAGE ===== -->
+<div id="pricelist-page">
+  <div class="page-sticky-header">
+    <span class="ph-logo">📸</span>
+    <span class="ph-title">📋 نرخنامه</span>
+    <button class="ph-home" onclick="showWelcomePage()">🏠 صفحه نخست / بازگشت</button>
+  </div>
+  <div class="pricelist-wrap">
+    <div class="card">
+      <div class="card-title">📋 نرخنامه آتلیه فرشتگان</div>
+      <p style="font-size:0.82rem;color:var(--gray);margin-bottom:15px">قیمت‌ها به تومان</p>
+      <div class="pricelist-table-wrap">
+        <table class="pricelist-table" id="pricelist-table">
+          <thead>
+            <tr>
+              <th>سایز عکس</th>
+              <th>قیمت عکس</th>
+              <th>قیمت تخته شاسی</th>
+              <th>قیمت قاب</th>
+            </tr>
+          </thead>
+          <tbody id="pricelist-tbody">
+            <!-- rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.72rem;color:var(--gray);margin-top:13px;text-align:center">
+        * قیمت‌ها ممکن است بدون اطلاع قبلی تغییر کنند
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FILE REQUEST PAGE ===== -->
+<div id="filerequest-page">
+  <div class="page-sticky-header">
+    <span class="ph-logo">📸</span>
+    <span class="ph-title">📸 دریافت فایل عکس</span>
+    <button class="ph-home" onclick="showWelcomePage()">🏠 صفحه نخست / بازگشت</button>
+  </div>
+  <div class="filerequest-wrap">
+    <div class="card">
+      <div class="card-title">📸 دریافت فایل عکس</div>
+      <p style="font-size:0.88rem;color:var(--gray);margin-bottom:18px">برای دریافت فایل عکس، لطفاً شرط زیر را تأیید کنید:</p>
+
+      <div id="file-conditions-section">
+        <label class="condition-item" id="cond-wrap-1" onclick="toggleCond(1)">
+          <input type="checkbox" id="cond-1" onchange="checkConditions()">
+          <div class="cond-text">
+            ✅ عضویت در کانال روبیکا آتلیه فرشتگان
+            <a href="https://rubika.ir/Fereshteganphoto1" target="_blank" class="cond-link" onclick="event.stopPropagation();onCondLinkClick(1)">
+              🔗 rubika.ir/Fereshteganphoto1
+            </a>
+          </div>
+        </label>
+
+        <button class="btn btn-primary btn-block mt-2" id="file-confirm-btn" disabled="" onclick="confirmFileRequest()">
+          ✅ تایید و دریافت
+        </button>
+      </div>
+
+      <div class="file-confirm-box" id="file-confirm-result">
+        <div class="fc-icon">✅</div>
+        <div class="fc-title">✅ تایید شد ✅</div>
+        <div class="fc-body">
+          جهت دریافت فایل عکس، پیامی به ادمین روبیکا بفرستید و <strong>مشخصات کامل کودک</strong> به همراه <strong>شماره تماس ثبت شده در اتلیه</strong> را ارسال نمایید:<br><br>
+          🆔 <strong>آیدی ادمین روبیکا:</strong>
+        </div>
+        <a href="https://rubika.ir/Fereshteganphoto1" target="_blank" class="fc-link">
+          💬 rubika.ir/Fereshteganphoto1
+        </a>
+        <p style="font-size:0.82rem;color:var(--gray);margin-top:14px">با تشکر از همراهی شما 🙏</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">📸</div>
+      <div class="logo-text">
+        <h1>آتلیه فرشتگان</h1>
+        <p>رزرو آنلاین نوبت عکاسی</p>
+      </div>
+    </div>
+    <div class="header-contact">
+      <a href="tel:09103152393">📞 09103152393</a>
+      <a href="https://www.instagram.com/Fereshteganphoto/" target="_blank">📷 @fereshteganphoto</a>
+      <a href="file:///C:/Users/EMA/Downloads/fereshtegan_v6edit_1.html#" onclick="goToAdminLogin();return false" style="margin-top:3px;display:inline-block;background:rgba(255,255,255,0.2);padding:2px 9px;border-radius:20px;font-size:0.72rem">
+        ⚙️ پنل مدیریت
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN APP ===== -->
+<main id="main-app" class="hidden">
+  <div class="page-sticky-header">
+    <span class="ph-logo">📸</span>
+    <span class="ph-title" id="main-app-page-title">رزرو نوبت</span>
+    <button class="ph-home" onclick="showWelcomePage()">🏠 صفحه نخست / بازگشت</button>
+  </div>
+  <div class="steps-bar" id="steps-bar">
+    <div class="step-dot active" id="sdot-1">۱. ثبت اطلاعات</div>
+    <div class="step-dot" id="sdot-2">۲. قوانین</div>
+    <div class="step-dot" id="sdot-3">۳. انتخاب نوبت</div>
+    <div class="step-dot" id="sdot-4">۴. تأیید</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div id="step-1">
+    <div class="card">
+      <div class="card-title">👶 مرحله ۱: اطلاعات کودک</div>
+      <div id="step1-error"></div>
+      <div class="form-group">
+        <label class="form-label">نام و نام خانوادگی کودک <span class="req">*</span></label>
+        <input type="text" class="form-control" id="childName" placeholder="مثال: محمد احمدی" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label class="form-label">تاریخ تولد کودک (شمسی) <span class="req">*</span></label>
+        <p style="font-size:0.78rem;color:var(--gray);margin-bottom:6px">سال، ماه و روز را جداگانه وارد کنید</p>
+        <div class="date-row">
+          <input type="number" class="form-control" id="birthYear" placeholder="سال — مثلاً ۱۴۰۰" min="1370" max="1410">
+          <input type="number" class="form-control" id="birthMonth" placeholder="ماه (۱–۱۲)" min="1" max="12">
+          <input type="number" class="form-control" id="birthDay" placeholder="روز (۱–۳۱)" min="1" max="31">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">جنسیت <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-btn" id="rb-girl">
+            <input type="radio" name="gender" value="دختر" onchange="selectRadio(&#39;gender&#39;,&#39;rb-girl&#39;)"> 👧 دختر
+          </label>
+          <label class="radio-btn" id="rb-boy">
+            <input type="radio" name="gender" value="پسر" onchange="selectRadio(&#39;gender&#39;,&#39;rb-boy&#39;)"> 👦 پسر
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">شماره تماس اول <span class="req">*</span></label>
+        <input type="tel" class="form-control" id="phone1" placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label class="form-label">شماره تماس دوم <span class="req">*</span></label>
+        <input type="tel" class="form-control" id="phone2" placeholder="09xxxxxxxxx" maxlength="11" dir="ltr">
+      </div>
+      <div class="form-group">
+        <label class="form-label">ارسال با اسنپ <small style="color:var(--gray)">(اختیاری)</small></label>
+        <div class="radio-group">
+          <label class="radio-btn" id="rb-snap-y">
+            <input type="radio" name="snap" value="بله" onchange="selectRadio(&#39;snap&#39;,&#39;rb-snap-y&#39;)"> ✅ بله
+          </label>
+          <label class="radio-btn" id="rb-snap-n">
+            <input type="radio" name="snap" value="خیر" onchange="selectRadio(&#39;snap&#39;,&#39;rb-snap-n&#39;)"> ✅ حضوری 
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">توضیحات اضافی <small style="color:var(--gray)">(اختیاری)</small></label>
+        <textarea class="form-control" id="notes" placeholder="هر توضیح یا درخواست خاصی که دارید..."></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="goStep2()">ادامه →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step-2" class="hidden">
+    <div class="card">
+      <div class="card-title">📋 مرحله ۲: قوانین و مقررات</div>
+      <p style="color:var(--gray);font-size:0.88rem;margin-bottom:11px">متن زیر را تا انتها مطالعه کنید سپس قوانین را تأیید نمایید.</p>
+      <div class="rules-box" id="rules-box" onscroll="checkRulesScroll()">
+        <h3 style="text-align:center;color:var(--blue);margin-bottom:15px">قرارداد سفارش خدمات عکاسی و طراحی</h3>
+        <p style="text-align:center;margin-bottom:15px"><strong>آتلیه فرشتگان</strong></p>
+        <hr style="margin-bottom:15px;border-color:var(--pink-light)">
+        <p style="font-weight:700;margin-bottom:11px">مواد و شرایط عمومی:</p>
+        <ol>
+          <li><strong>تأیید نهایی طراحی:</strong> از آنجا که انتخاب نهایی طرح با شماست، هرگونه ایراد به طراحی پس از چاپ قابل پذیرش نخواهد بود.</li>
+          <li><strong>عدم تغییر و لغو سفارش:</strong> پس از ثبت سفارش و صدور این فاکتور، امکان تغییر یا لغو چاپ عکس‌ها وجود ندارد.</li>
+          <li><strong>فقط موارد قیدشده در فاکتور معتبر است:</strong> هرگونه توافق شفاهی (تلفنی، پیامکی و...) خارج از متن این فاکتور معتبر نیست.</li>
+          <li><strong>رسید فاکتور:</strong> در صورت مفقود شدن رسید تحویل‌شده، تمام مفاد این فاکتور مورد تأیید شماست.</li>
+          <li><strong>اعمال تغییرات ظاهری:</strong> تغییرات غیراصولی (مانند سایز، رنگ چشم یا صورت) صرفاً درخواست شما انجام می‌شود.</li>
+          <li><strong>پذیرش نهایی پس از تحویل:</strong> هرگونه ایراد یا ادعای مخدوش شدن خدمات پس از تحویل قابل قبول نیست.</li>
+          <li><strong>مسئولیت وسایل شخصی:</strong> آتلیه فرشتگان هیچ‌گونه مسئولیتی در قبال مفقود یا خرابی وسایل شخصی شما ندارد.</li>
+          <li><strong>اطلاع‌رسانی رسمی:</strong> کلیه اطلاع‌رسانی‌های آتلیه از طریق پیامک به شماره 09103152393 انجام می‌شود.</li>
+          <li><strong>انتشار در فضای مجازی:</strong> عکس‌های کودک شما به فضای مجازی آتلیه منتقل می‌شود (فقط در صورت تأیید شما).</li>
+          <li><strong>بایگانی عکس‌ها:</strong> تمایل دارم عکس‌ها و فیلم‌ها در آتلیه بایگانی نشود (الزامی است).</li>
+          <li><strong>لغو تخفیف:</strong> آتلیه حق دارد هر زمان تخفیف‌های اعمال‌شده را لغو کند.</li>
+          <li><strong>دریافت فایل خام:</strong> دریافت فایل خام منوط به توافق با آتلیه و پرداخت هزینه جداگانه است.</li>
+          <li><strong>دوربین مداربسته:</strong> از وجود دوربین مداربسته در محل عکاسی مطلع هستم.</li>
+          <li><strong>نوسانات قیمت:</strong> در صورت تسویه کامل، هزینه به نرخ روز عکاسی محاسبه می‌شود.</li>
+          <li><strong>خسارت به وسایل آتلیه:</strong> هزینه خسارت به وسایل آتلیه به عهده شماست.</li>
+          <li><strong>عکاسی خارج از آتلیه:</strong> عکاسی در مجالس، باغ و... مشمول شرایط جداگانه است.</li>
+          <li><strong>نرخ هر شات:</strong> هزینه هر شات عکاسی بدون ادیت طبق نرخ‌نامه و با ادیت طبق رزولوشن مشخص محاسبه می‌شود.</li>
+          <li><strong>جریمه لغو رزرو:</strong> یک روز قبل: ۳۰۰,۰۰۰ تومان — روز عکاسی: ۶۰۰,۰۰۰ تومان.</li>
+          <li><strong>اعتبار خدمات:</strong> کلیه خدمات آتلیه به مدت ۳ ماه اعتبار دارد.</li>
+          <li><strong>حق حذف خدمات:</strong> آتلیه می‌تواند پس از ۳ ماه خدمات شما را حذف کند.</li>
+          <li><strong>تعهد به آگاهی قبلی:</strong> با آگاهی کامل از شرایط اقدام به ثبت سفارش کرده‌ام. مدت تحویل: ۳ ماه.</li>
+          <li><strong>اعتبار قانونی فاکتور:</strong> این فاکتور برای آتلیه تنظیم شده است.</li>
+          <li><strong>مرجع اصلی سفارشات:</strong> کلیه سفارشات طبق همین فاکتور انجام می‌شود.</li>
+          <li><strong>اصلاحات فاکتور:</strong> هرگونه تغییر به صورت خط‌خوردگی اعمال می‌شود.</li>
+          <li><strong>مالیات بر ارزش افزوده:</strong> عودت وجه شامل کسر ۱۰٪ خواهد بود.</li>
+          <li><strong>استفاده از هوش مصنوعی:</strong> تمام خدمات با هوش مصنوعی انجام می‌شود.</li>
+        </ol>
+        <div style="text-align:center;margin-top:18px;color:var(--pink);font-weight:700">
+          تأیید نهایی: تمام متن را مطالعه کردم و می‌پذیرم.
+        </div>
+      </div>
+      <div class="form-group mt-2">
+        <label class="form-label">انتشار در فضای مجازی (بند ۹) <span class="req">*</span></label>
+        <div class="radio-group">
+          <label class="radio-btn" id="rb-social-y"><input type="radio" name="social" value="بله" onchange="selectRadio(&#39;social&#39;,&#39;rb-social-y&#39;)"> ✔ بله</label>
+          <label class="radio-btn" id="rb-social-n"><input type="radio" name="social" value="خیر" onchange="selectRadio(&#39;social&#39;,&#39;rb-social-n&#39;)"> ❌ خیر</label>
+        </div>
+      </div>
+      <label class="checkbox-wrap" id="rules-check-wrap">
+        <input type="checkbox" id="rules-check" disabled="">
+        <span id="rules-check-label">⏳ ابتدا متن را تا انتها اسکرول کنید</span>
+      </label>
+      <div id="step2-error"></div>
+      <div class="gap-row mt-2">
+        <button class="btn btn-secondary" onclick="goStep(1)">← برگشت</button>
+        <button class="btn btn-primary" style="flex:1" onclick="goStep3()">ادامه →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step-3" class="hidden">
+    <div class="card">
+      <div class="card-title">📅 مرحله ۳: انتخاب نوبت</div>
+      <div id="step3-error"></div>
+      <!-- CALENDAR -->
+      <div class="cal-header">
+        <button class="cal-nav" onclick="changeCalMonth(-1)">›</button>
+        <h3 id="cal-title">بارگذاری...</h3>
+        <button class="cal-nav" onclick="changeCalMonth(1)">‹</button>
+      </div>
+      <div class="cal-grid" id="cal-grid">
+        <div class="cal-day-name">ش</div>
+        <div class="cal-day-name">ی</div>
+        <div class="cal-day-name">د</div>
+        <div class="cal-day-name">س</div>
+        <div class="cal-day-name">چ</div>
+        <div class="cal-day-name">پ</div>
+        <div class="cal-day-name">ج</div>
+      </div>
+      <!-- TIME SLOTS -->
+      <div id="time-section" class="hidden" style="margin-top:16px">
+        <div class="form-label" style="margin-bottom:7px">⏰ انتخاب ساعت:</div>
+        <p style="font-size:0.78rem;color:var(--gray);margin-bottom:7px">🟢 تایید شده | 🟡 در انتظار | ⬜ آزاد</p>
+        <div style="font-weight:700;color:var(--pink);margin-bottom:5px;font-size:0.82rem">صبح:</div>
+        <div class="time-grid" id="morning-slots"></div>
+        <div style="font-weight:700;color:var(--pink);margin:9px 0 5px;font-size:0.82rem">عصر:</div>
+        <div class="time-grid" id="evening-slots"></div>
+      </div>
+      <!-- PHOTO COUNT -->
+      <div class="form-group mt-2">
+        <label class="form-label">📷 تعداد عکس <span class="req">*</span>
+          <small style="color:var(--gray)">(هر عکس = ۱۵ دقیقه جلسه)</small>
+        </label>
+        <input type="number" class="form-control" id="photoCount" min="1" max="20" placeholder="حداقل ۱ عکس" onchange="onPhotoCountChange()" oninput="onPhotoCountChange()">
+      </div>
+      <div id="time-calc" class="alert alert-success hidden"></div>
+      <!-- VIP -->
+      <div class="vip-row">
+        <div class="vip-label">
+          ⭐ تحویل فوری با کیفیت ویژه (VIP)<br>
+          <small style="font-size:0.73rem;color:var(--gray)">(+۲۰,۰۰۰ تومان به ازای هر عکس)</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="vipToggle" onchange="calcPrice()">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <!-- PRICE -->
+      <div class="price-box" id="price-box" style="display:none">
+        <div class="price-original" id="price-original"></div>
+        <div class="price-final" id="price-final">-</div>
+        <div class="price-note" id="price-note"></div>
+      </div>
+      <!-- DISCOUNT -->
+      <div class="form-group">
+        <label class="form-label">🏷️ کد تخفیف <small style="color:var(--gray)">(اختیاری)</small></label>
+        <div class="discount-row">
+          <input type="text" class="form-control" id="discountCode" placeholder="کد تخفیف" dir="ltr">
+          <button class="btn btn-secondary btn-sm" onclick="applyDiscount()">اعمال</button>
+        </div>
+        <div id="discount-msg"></div>
+      </div>
+      <!-- PAYMENT -->
+      <div class="payment-card">
+        <h4 style="color:var(--blue);margin-bottom:9px">💳 واریز بیعانه</h4>
+        <p style="font-size:0.82rem;color:var(--gray);margin-bottom:9px">
+          برای تأیید قطعی نوبت، بیعانه واریز کنید. بدون بیعانه نوبت شما در وضعیت انتظار قرار می‌گیرد.
+        </p>
+        <p style="font-size:0.82rem;margin-bottom:5px">شماره کارت:</p>
+        <div class="card-number" onclick="copyCard()" title="برای کپی کلیک کنید">5022-2915-1763-2590</div>
+        <p style="font-size:0.78rem;color:var(--gray);margin-bottom:13px;text-align:center">بنام: محسن مهدیان آرا</p>
+        <label class="checkbox-wrap">
+          <input type="checkbox" id="payment-check" onchange="togglePaymentSection()">
+          <span>💰 بیعانه واریز کردم</span>
+        </label>
+        <div id="receipt-section" class="hidden mt-1">
+          <div class="receipt-tabs">
+            <button class="tab-btn active" id="tab-img" onclick="switchTab(&#39;img&#39;)">📷 آپلود تصویر رسید</button>
+            <button class="tab-btn" id="tab-text" onclick="switchTab(&#39;text&#39;)">📝 متن رسید</button>
+          </div>
+          <div id="receipt-img-section">
+            <input type="file" class="form-control" id="receiptFile" accept="image/*">
+          </div>
+          <div id="receipt-text-section" class="hidden">
+            <textarea class="form-control" id="receiptText" placeholder="متن رسید پرداخت را اینجا paste کنید..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="gap-row mt-2">
+        <button class="btn btn-secondary" onclick="goStep(2)">← برگشت</button>
+        <button class="btn btn-primary" style="flex:1" onclick="submitBooking()" id="submit-btn">✅ ثبت نهایی نوبت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div id="step-4" class="hidden">
+    <div class="card success-card">
+      <div class="success-icon">✅</div>
+      <div class="success-title">نوبت شما با موفقیت ثبت شد!</div>
+      <div class="success-info" id="success-info"></div>
+      <div class="alert alert-warning">⏰ لطفاً ۱۵ دقیقه قبل از نوبت در آتلیه حضور داشته باشید.</div>
+      <div class="alert alert-success mt-1">🙏 از اعتماد شما سپاسگزاریم!</div>
+      <button class="btn btn-primary btn-block mt-2" onclick="location.reload()">🏠 بازگشت به صفحه اصلی</button>
+    </div>
+  </div>
+</main>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="admin-panel">
+  <div class="page-sticky-header">
+    <span class="ph-logo">📸</span>
+    <span class="ph-title">⚙️ پنل مدیریت</span>
+    <button class="ph-home" onclick="showWelcomePage()">🏠 صفحه نخست / بازگشت</button>
+  </div>
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div>
+        <h2 style="font-size:1.15rem">🛠️ پنل مدیریت آتلیه فرشتگان</h2>
+        <p style="font-size:0.82rem;opacity:0.8">مدیریت رزروها و آمار</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="adminLogout()">خروج ↩</button>
+    </div>
+    <div class="admin-stats">
+      <div class="stat-box"><div class="stat-num-big" id="stat-total">-</div><div class="stat-label">کل رزروها</div></div>
+      <div class="stat-box"><div class="stat-num-big" id="stat-confirmed">-</div><div class="stat-label">تأیید شده</div></div>
+      <div class="stat-box"><div class="stat-num-big" id="stat-pending">-</div><div class="stat-label">در انتظار</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔑 تغییر رمز ادمین</div>
+      <div style="display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap">
+        <div style="flex:1;min-width:190px">
+          <input type="password" class="form-control" id="new-pass" placeholder="رمز جدید (حداقل ۶ کاراکتر)">
+        </div>
+        <button class="btn btn-secondary" onclick="changeAdminPass()">ذخیره رمز جدید</button>
+      </div>
+      <div id="pass-msg" class="mt-1"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 مدیریت نرخنامه</div>
+      <p style="font-size:0.82rem;color:var(--gray);margin-bottom:14px">قیمت‌ها را ویرایش کنید. پس از ذخیره، به‌صورت زنده برای کاربران نمایش داده می‌شود.</p>
+      <div id="admin-pricelist-wrap">
+        <div class="spinner"></div>
+      </div>
+      <div class="gap-row mt-2" style="justify-content:flex-end">
+        <button class="btn btn-primary" onclick="saveAdminPricelist()">💾 ذخیره نرخنامه</button>
+      </div>
+      <div id="admin-price-msg" class="mt-1"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 لیست رزروها</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>نام کودک</th><th>تاریخ</th><th>ساعت</th>
+              <th>تعداد عکس</th><th>VIP</th><th>بیعانه</th><th>وضعیت</th><th>عملیات</th>
+            </tr>
+          </thead>
+          <tbody id="res-tbody">
+            <tr><td colspan="9" style="text-align:center;padding:28px"><div class="spinner"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div id="admin-login" style="display:none;max-width:390px;margin:55px auto;padding:18px">
+  <div class="card">
+    <div class="card-title" style="justify-content:center">🔐 ورود به پنل ادمین</div>
+    <div class="form-group">
+      <label class="form-label">رمز عبور ادمین</label>
+      <input type="password" class="form-control" id="admin-pass-input" placeholder="رمز ادمین را وارد کنید" onkeydown="if(event.key===&#39;Enter&#39;)adminLogin()">
+    </div>
+    <div id="admin-login-error"></div>
+    <button class="btn btn-primary btn-block mt-2" onclick="adminLogin()">ورود به پنل</button>
+    <button class="btn mt-1 btn-block" style="background:transparent;border:2px solid #ddd;color:var(--gray)" onclick="backFromAdmin()">← بازگشت</button>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h4>📞 تماس با ما</h4>
+        <a href="tel:09103152393" class="footer-link">📱 09103152393</a>
+        <a href="https://www.instagram.com/Fereshteganphoto/" target="_blank" class="footer-link" style="font-size:0.78rem;opacity:0.8">@fereshteganphoto</a>
+      </div>
+      <div class="footer-section">
+        <h4>📲 شبکه‌های اجتماعی</h4>
+        <a href="https://www.instagram.com/Fereshteganphoto/" target="_blank" class="footer-link">📷 اینستاگرام</a>
+        <a href="https://whatsapp.com/channel/0029Vai9qLL8vd1Z1PNogl1N" target="_blank" class="footer-link">💬 واتساپ</a>
+        <a href="https://eitaa.com/Fereshteganphoto" target="_blank" class="footer-link">📩 ایتا</a>
+        <a href="https://rubika.ir/fereshteganphoto" target="_blank" class="footer-link">💎 روبیکا</a>
+        <a href="https://ble.ir/fereshteganphoto" target="_blank" class="footer-link">📨 بله</a>
+      </div>
+      <div class="footer-section">
+        <h4>📍 آدرس</h4>
+        <p style="color:rgba(255,255,255,0.85);font-size:0.82rem;line-height:1.8">
+          اصفهان، خمینی‌شهر، میدان امام،<br>
+          ابتدای خیابان امام شمالی،<br>
+          جنب مسجد هاشمیه
+        </p>
+        <a href="https://www.google.com/maps/search/%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86+%D8%AE%D9%85%DB%8C%D9%86%DB%8C+%D8%B4%D9%87%D8%B1+%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86+%D8%A7%D9%85%D8%A7%D9%85+%D8%B4%D9%85%D8%A7%D9%84%DB%8C+%D8%A2%D8%AA%D9%84%DB%8C%D9%87+%D9%81%D8%B1%D8%B4%D8%AA%DA%AF%D8%A7%D9%86" target="_blank" class="footer-link" style="margin-top:7px">🧭 گوگل مپ</a>
+        <a href="https://nshn.ir/a3QbZ6lAGxT6Gx" target="_blank" class="footer-link">📌 نشان</a>
+        <a href="https://balad.ir/p/4vIQQjAJq48cqs" target="_blank" class="footer-link">🗺️ بلد</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۱۴۰۳ آتلیه فرشتگان – تمام حقوق محفوظ است</span>
+      <a href="file:///C:/Users/EMA/Downloads/fereshtegan_v6edit_1.html#" onclick="goToAdminLogin();return false">ورود مدیر</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FIREBASE REST API (بدون SDK - بدون فیلترشکن) ===== -->
+<script>
+(function() {
+  var DB = 'https://fereshtegan-atelier-9c619-default-rtdb.europe-west1.firebasedatabase.app';
+
+  function showDiag(html) {
+    var el = document.getElementById('diag-content');
+    var ov = document.getElementById('diag-overlay');
+    if (el && ov) { el.innerHTML = html; ov.style.display = 'flex'; }
+  }
+
+  // ===== REST helpers - بدون AbortController =====
+  function fbFetch(path, options) {
+    var url = DB + '/' + path + '.json';
+    return fetch(url, options || {}).then(function(r) {
+      if (r.status === 401 || r.status === 403) {
+        return Promise.reject(new Error('دسترسی رد شد (' + r.status + '). Rules را در Firebase Console چک کنید.'));
+      }
+      if (!r.ok) {
+        return Promise.reject(new Error('خطای HTTP: ' + r.status));
+      }
+      return r.json();
+    });
+  }
+
+  function fbGet(path) {
+    return fbFetch(path);
+  }
+
+  function fbSet(path, data) {
+    return fbFetch(path, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+  }
+
+  function fbPush(path, data) {
+    return fbFetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(res) { return res.name; });
+  }
+
+  function fbPatch(path, data) {
+    return fbFetch(path, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+  }
+
+  // ===== تست اتصال =====
+  function testConnection() {
+    fetch(DB + '/.json?shallow=true').then(function(r) {
+      if (r.status === 401 || r.status === 403) {
+        showDiag(
+          '🔴 <b>خطای ' + r.status + ':</b> دسترسی رد شد<br>' +
+          '📋 <b>راه‌حل:</b> در Firebase Console → Realtime Database → Rules:<br>' +
+          '<code style="background:#f0f0f0;padding:4px 8px;border-radius:5px;font-size:0.78rem;display:block;direction:ltr;margin-top:6px">{ "rules": { ".read": true, ".write": true } }</code>'
+        );
+      } else if (r.ok) {
+        console.log('Firebase connection OK');
+      } else {
+        showDiag('🔴 خطای HTTP: ' + r.status);
+      }
+    }).catch(function(e) {
+      showDiag(
+        '🔴 <b>خطای اتصال:</b> ' + e.message + '<br>' +
+        '🌐 احتمالاً دامنه Firebase در این شبکه فیلتر است<br>' +
+        '💡 <b>راه‌حل:</b> از اینترنت موبایل (4G) امتحان کنید'
+      );
+    });
+  }
+  setTimeout(testConnection, 800);
+
+  // ===== ثبت بازدید =====
+  function trackVisit() {
+    var now = new Date();
+    var pad2 = function(n) { return String(n).padStart(2,'0'); };
+    var dateKey = now.getFullYear()+'-'+pad2(now.getMonth()+1)+'-'+pad2(now.getDate());
+    var monthKey = now.getFullYear()+'-'+pad2(now.getMonth()+1);
+
+    fbGet('stats/total').then(function(total) {
+      total = total || 0;
+      return fbGet('stats/dailyVisits/'+dateKey).then(function(day) {
+        day = day || 0;
+        return fbGet('stats/monthlyVisits/'+monthKey).then(function(month) {
+          month = month || 0;
+          return Promise.all([
+            fbSet('stats/total', total+1),
+            fbSet('stats/dailyVisits/'+dateKey, day+1),
+            fbSet('stats/monthlyVisits/'+monthKey, month+1)
+          ]).then(function() {
+            return fbGet('reservations').then(function(resData) {
+              window._visitorStats = {
+                total: total+1, today: day+1, month: month+1,
+                reservations: (resData ? Object.keys(resData).length : 0) + 3
+              };
+              if (typeof window._updateVisitorUI === 'function') window._updateVisitorUI();
+            });
+          });
+        });
+      });
+    }).catch(function(e) { console.log('visit error:', e.message); });
+  }
+  trackVisit();
+
+  window._fbReady = true;
+
+  window._fbLoadPass = function() {
+    return fbGet('admin/password').then(function(v) {
+      return v || 'Admin@1403';
+    }).catch(function() { return 'Admin@1403'; });
+  };
+
+  window._fbLoadRes = function() {
+    return fbGet('reservations').then(function(v) {
+      return v || {};
+    }).catch(function() { return {}; });
+  };
+
+  window._fbSaveRes = function(data) {
+    return fbPush('reservations', data);
+  };
+
+  window._fbConfirmRes = function(id) {
+    return fbPatch('reservations/'+id, {status:'confirmed'});
+  };
+
+  var _listenCb = null, _listenIv = null;
+  window._fbListenRes = function(cb) {
+    _listenCb = cb;
+    fbGet('reservations').then(function(d){ cb(d||{}); }).catch(function(){ cb({}); });
+    if (_listenIv) clearInterval(_listenIv);
+    _listenIv = setInterval(function() {
+      fbGet('reservations').then(function(d){ if(_listenCb) _listenCb(d||{}); }).catch(function(){});
+    }, 5000);
+  };
+
+  window._fbSetPass = function(p) {
+    return fbSet('admin/password', p);
+  };
+
+  window._fbGetPricelist = function() {
+    return fbGet('pricelist').then(function(v){ return v || {}; }).catch(function(){ return {}; });
+  };
+
+  window._fbSetPricelist = function(data) {
+    return fbSet('pricelist', data);
+  };
+
+  window.dispatchEvent(new Event('firebase-ready'));
+  console.log('Firebase REST ready - no AbortController');
+})();
+</script>
+
+<!-- ===== JAVASCRIPT خالص (بدون هیچ کتابخانه خارجی) ===== -->
+<script>
+// ===== GLOBALS =====
+var currentStep = 0;
+var selectedDate = null;
+var selectedTime = null;
+var discountApplied = false;
+var discountPct = 0;
+var reservationsData = {};
+var calYear, calMonth;
+var scrolledRules = false;
+var adminLoggedIn = false;
+var PRICE_PER_PHOTO = 150000;
+var VIP_PRICE = 20000;
+var PHOTO_DURATION = 15;
+var PERSIAN_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+
+var PHOTO_SIZES = ['10×15','13×18','15×21','20×25','20×30','24×40','30×40','30×60','40×60','50×70','60×90'];
+var pricelistData = {};
+
+// ===== VPN WARNING =====
+function showVpnWarning() {
+  document.getElementById('vpn-warning').classList.add('show');
+}
+function dismissVpnWarning() {
+  document.getElementById('vpn-warning').classList.remove('show');
+  sessionStorage.setItem('vpnWarningShown', '1');
+  // Now show welcome page
+  var wp = document.getElementById('welcome-page');
+  wp.classList.add('show');
+  wp.style.display = 'flex';
+}
+
+// ===== PRICELIST =====
+function openPricelist() {
+  hideAllPages();
+  var pg = document.getElementById('pricelist-page');
+  pg.classList.add('show');
+  pg.style.display = 'flex';
+  loadPricelist();
+}
+
+function loadPricelist() {
+  function doLoad() {
+    window._fbGetPricelist().then(function(data) {
+      pricelistData = data || {};
+      renderPricelist(false);
+    }).catch(function(){ renderPricelist(false); });
+  }
+  if (window._fbReady) doLoad();
+  else window.addEventListener('firebase-ready', doLoad);
+}
+
+function renderPricelist(editable) {
+  var tbody = document.getElementById('pricelist-tbody');
+  tbody.innerHTML = PHOTO_SIZES.map(function(size) {
+    var row = pricelistData[size] || {};
+    var p = row.photo || '', s = row.shasi || '', f = row.frame || '';
+    if (editable) {
+      return '<tr>' +
+        '<td class="size-col">' + size + '</td>' +
+        '<td><input class="price-cell-input" data-size="'+size+'" data-field="photo" value="'+p+'" placeholder="وارد کنید"></td>' +
+        '<td><input class="price-cell-input" data-size="'+size+'" data-field="shasi" value="'+s+'" placeholder="وارد کنید"></td>' +
+        '<td><input class="price-cell-input" data-size="'+size+'" data-field="frame" value="'+f+'" placeholder="وارد کنید"></td>' +
+      '</tr>';
+    } else {
+      return '<tr>' +
+        '<td class="size-col">' + size + '</td>' +
+        '<td class="'+(p?'price-display':'price-empty')+'">' + (p ? p+' تومان' : '—') + '</td>' +
+        '<td class="'+(s?'price-display':'price-empty')+'">' + (s ? s+' تومان' : '—') + '</td>' +
+        '<td class="'+(f?'price-display':'price-empty')+'">' + (f ? f+' تومان' : '—') + '</td>' +
+      '</tr>';
+    }
+  }).join('');
+}
+
+function renderAdminPricelist() {
+  var wrap = document.getElementById('admin-pricelist-wrap');
+  wrap.innerHTML = '<div class="pricelist-table-wrap"><table class="pricelist-table" id="admin-price-table">' +
+    '<thead><tr><th>سایز</th><th>قیمت عکس (تومان)</th><th>قیمت شاسی (تومان)</th><th>قیمت قاب (تومان)</th></tr></thead>' +
+    '<tbody>' + PHOTO_SIZES.map(function(size) {
+      var row = pricelistData[size] || {};
+      return '<tr>' +
+        '<td class="size-col">' + size + '</td>' +
+        '<td><input class="price-cell-input" data-size="'+size+'" data-field="photo" value="'+(row.photo||'')+'" placeholder="—"></td>' +
+        '<td><input class="price-cell-input" data-size="'+size+'" data-field="shasi" value="'+(row.shasi||'')+'" placeholder="—"></td>' +
+        '<td><input class="price-cell-input" data-size="'+size+'" data-field="frame" value="'+(row.frame||'')+'" placeholder="—"></td>' +
+      '</tr>';
+    }).join('') +
+    '</tbody></table></div>';
+}
+
+function saveAdminPricelist() {
+  var inputs = document.querySelectorAll('#admin-pricelist-wrap .price-cell-input');
+  var newData = {};
+  inputs.forEach(function(inp) {
+    var size = inp.getAttribute('data-size');
+    var field = inp.getAttribute('data-field');
+    if (!newData[size]) newData[size] = {};
+    newData[size][field] = inp.value.trim();
+  });
+  var msgEl = document.getElementById('admin-price-msg');
+  msgEl.innerHTML = '<div class="alert alert-warning">⏳ در حال ذخیره...</div>';
+  waitForFb('_fbSetPricelist')(newData).then(function() {
+    pricelistData = newData;
+    msgEl.innerHTML = '<div class="alert alert-success">✅ نرخنامه با موفقیت ذخیره شد</div>';
+    setTimeout(function(){ msgEl.innerHTML = ''; }, 3000);
+  }).catch(function(e) {
+    msgEl.innerHTML = '<div class="alert alert-error">❌ خطا: ' + e.message + '</div>';
+  });
+}
+
+// ===== FILE REQUEST =====
+var condLinksClicked = {};
+function openFileRequest() {
+  hideAllPages();
+  var pg = document.getElementById('filerequest-page');
+  pg.classList.add('show');
+  pg.style.display = 'flex';
+  // reset state
+  condLinksClicked = {};
+  document.getElementById('cond-1').checked = false;
+  document.getElementById('cond-wrap-1').classList.remove('checked');
+  document.getElementById('file-confirm-btn').disabled = true;
+  document.getElementById('file-conditions-section').style.display = 'block';
+  document.getElementById('file-confirm-result').classList.remove('show');
+}
+
+function onCondLinkClick(n) {
+  condLinksClicked[n] = true;
+  var cb   = document.getElementById('cond-' + n);
+  var wrap = document.getElementById('cond-wrap-' + n);
+  cb.checked = true;
+  wrap.classList.add('checked');
+  checkConditions();
+}
+
+function toggleCond(n) {
+  // allow toggle only if link was clicked
+  if (!condLinksClicked[n]) return;
+  var cb = document.getElementById('cond-' + n);
+  cb.checked = !cb.checked;
+  document.getElementById('cond-wrap-' + n).classList.toggle('checked', cb.checked);
+  checkConditions();
+}
+
+function checkConditions() {
+  var all = document.getElementById('cond-1').checked;
+  document.getElementById('file-confirm-btn').disabled = !all;
+}
+
+function confirmFileRequest() {
+  document.getElementById('file-conditions-section').style.display = 'none';
+  document.getElementById('file-confirm-result').classList.add('show');
+}
+
+// ===== HIDE ALL PAGES HELPER =====
+function hideAllPages() {
+  document.getElementById('step-0').style.display = 'none';
+  document.getElementById('vpn-warning').classList.remove('show');
+  var wp = document.getElementById('welcome-page');
+  wp.classList.remove('show'); wp.style.display = 'none';
+  document.getElementById('main-app').classList.add('hidden');
+  document.getElementById('admin-login').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'none';
+  var pl = document.getElementById('pricelist-page');
+  pl.classList.remove('show'); pl.style.display = 'none';
+  var fr = document.getElementById('filerequest-page');
+  fr.classList.remove('show'); fr.style.display = 'none';
+}
+
+// ===== ONLINE CHECK =====
+function checkOnline() {
+  if (!navigator.onLine) {
+    document.getElementById('offline-overlay').classList.add('show');
+    return false;
+  }
+  document.getElementById('offline-overlay').classList.remove('show');
+  return true;
+}
+window.addEventListener('online', checkOnline);
+window.addEventListener('offline', function() {
+  document.getElementById('offline-overlay').classList.add('show');
+});
+checkOnline();
+setInterval(checkOnline, 5000);
+
+// ===== JALALI (کاملاً خودنوشت — بدون هیچ CDN یا کتابخانه) =====
+function toJalali(gy, gm, gd) {
+  var g_y_m = [0,31,59,90,120,151,181,212,243,273,304,334];
+  var j_y_m = [0,31,62,93,124,155,186,216,246,276,306,336];
+  var gy2 = (gm > 2) ? (gy + 1) : gy;
+  var g_d_no = 365*gy + Math.floor((gy2+3)/4) - Math.floor((gy2+99)/100) +
+               Math.floor((gy2+399)/400) + g_y_m[gm-1] + gd;
+  var j_d_no = g_d_no - 79;
+  var j_np = Math.floor(j_d_no / 12053);
+  j_d_no = j_d_no % 12053;
+  var j_y = 979 + 33*j_np + 4*Math.floor(j_d_no/1461);
+  j_d_no = j_d_no % 1461;
+  if (j_d_no >= 366) {
+    j_y += Math.floor((j_d_no - 1) / 365);
+    j_d_no = (j_d_no - 1) % 365;
+  }
+  var i, j_m;
+  for (i = 0; i < 11; i++) {
+    j_m = j_y_m[i+1];
+    if (j_d_no < j_m) break;
+  }
+  return [j_y, i+1, j_d_no - j_y_m[i] + 1];
+}
+
+function jalaliToGregorian(jy, jm, jd) {
+  var y = jy - 979, m = jm - 1, d = jd - 1;
+  var jmd = [31,31,31,31,31,31,30,30,30,30,30,29];
+  var j_day = 365*y + Math.floor(y/4)*8 + Math.floor((y%4+1)*682/2816);
+  for (var i = 0; i < m; i++) j_day += jmd[i];
+  j_day += d;
+  var g_day = j_day + 79;
+  var gy = Math.floor(4 * g_day / 146097);
+  g_day = g_day % Math.floor(146097/4);
+  if (g_day >= 366) {
+    gy += Math.floor((g_day-1)/365);
+    g_day = (g_day-1) % 365;
+  }
+  var isLeap = (gy%4===0 && gy%100!==0) || gy%400===0;
+  var gmd = [31, isLeap?29:28, 31,30,31,30,31,31,30,31,30,31];
+  var gm;
+  for (gm = 0; gm < 11; gm++) {
+    if (g_day < gmd[gm]) break;
+    g_day -= gmd[gm];
+  }
+  return [gy+1600, gm+1, g_day+1];
+}
+
+function getDayOfWeek(jy, jm, jd) {
+  var g = jalaliToGregorian(jy, jm, jd);
+  var d = new Date(g[0], g[1]-1, g[2]);
+  // 0=Sun→1, 1=Mon→2,...,5=Fri→6, 6=Sat→0
+  return (d.getDay() + 1) % 7; // 0=شنبه, 6=جمعه
+}
+
+function isJalaliLeap(jy) {
+  return [1,5,9,13,17,22,26,30].indexOf(((jy - 474) % 2820 + 474 + 38) % 2820 % 2820 % 474 % 38) > -1
+      || [1,5,9,13,17,22,26,30].indexOf(jy % 33) > -1;
+}
+
+function jalaliDaysInMonth(jy, jm) {
+  if (jm <= 6) return 31;
+  if (jm <= 11) return 30;
+  return isJalaliLeap(jy) ? 30 : 29;
+}
+
+function getTodayJalali() {
+  var n = new Date();
+  return toJalali(n.getFullYear(), n.getMonth()+1, n.getDate());
+}
+
+// ===== VISITOR STATS UI =====
+window._updateVisitorUI = function() {
+  var s = window._visitorStats;
+  if (!s) return;
+  var el = function(id) { return document.getElementById(id); };
+  if (el('stat-today-v')) el('stat-today-v').textContent = toFarsiNum(s.today);
+  if (el('stat-month-v')) el('stat-month-v').textContent = toFarsiNum(s.month);
+  if (el('stat-total-v')) el('stat-total-v').textContent = toFarsiNum(s.total);
+  if (el('stat-res-v'))   el('stat-res-v').textContent   = toFarsiNum(s.reservations);
+};
+if (window._visitorStats) window._updateVisitorUI();
+
+// ===== NAVIGATION =====
+function showWelcomePage() {
+  // اگر هنوز پیام فیلترشکن نمایش داده نشده، ابتدا آن را نشان بده
+  if (!sessionStorage.getItem('vpnWarningShown')) {
+    hideAllPages();
+    var vpn = document.getElementById('vpn-warning');
+    vpn.classList.add('show');
+    return;
+  }
+  hideAllPages();
+  var wp = document.getElementById('welcome-page');
+  wp.classList.add('show');
+  wp.style.display = 'flex';
+}
+function onGoogleMapLinkClick() {
+  localStorage.setItem('googleMapLinkClicked', '1');
+  var wrap = document.getElementById('star-check-wrap');
+  var cb   = document.getElementById('star-check');
+  var lbl  = document.getElementById('star-check-label');
+  wrap.style.opacity = '1';
+  wrap.style.pointerEvents = 'auto';
+  wrap.style.cursor = 'pointer';
+  wrap.title = '';
+  cb.disabled = false;
+  lbl.textContent = '✅ ۵ ستاره دادم و نظر خود را ثبت کردم';
+}
+function onStarCheck() {
+  document.getElementById('get-discount-btn').disabled = !document.getElementById('star-check').checked;
+}
+function getDiscount() {
+  document.getElementById('discount-reveal').classList.add('show');
+  document.getElementById('get-discount-btn').style.display = 'none';
+  // Update the continue button to show VPN warning
+  var btn = document.querySelector('#discount-reveal button');
+  if (btn) btn.setAttribute('onclick', 'showVpnThenWelcome()');
+}
+function showVpnThenWelcome() {
+  // مخفی کردن کامل صفحه ۵ ستاره
+  var s0 = document.getElementById('step-0');
+  s0.style.display = 'none';
+  // نمایش پیام فیلترشکن
+  var vpn = document.getElementById('vpn-warning');
+  vpn.classList.add('show');
+}
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function modalOverlayClick(e, el) { if (e.target === el) el.classList.remove('show'); }
+
+function startReservation() {
+  hideAllPages();
+  document.getElementById('main-app').classList.remove('hidden');
+  goStep(1);
+  loadReservationsForCalendar();
+}
+
+function goToAdminLogin() {
+  hideAllPages();
+  if (adminLoggedIn) {
+    loadAdminPanel();
+  } else {
+    document.getElementById('admin-login').style.display = 'block';
+  }
+}
+
+function backFromAdmin() {
+  hideAllPages();
+  var wp = document.getElementById('welcome-page');
+  wp.classList.add('show');
+  wp.style.display = 'flex';
+}
+
+// ===== STEP NAVIGATION =====
+var STEP_TITLES = ['','۱. ثبت اطلاعات','۲. قوانین','۳. انتخاب نوبت','۴. تأیید و ثبت'];
+function goStep(n) {
+  for (var i = 1; i <= 4; i++) {
+    var s = document.getElementById('step-'+i);
+    if (s) s.classList.toggle('hidden', i !== n);
+    var dot = document.getElementById('sdot-'+i);
+    if (dot) {
+      dot.className = 'step-dot';
+      if (i < n) dot.classList.add('done');
+      else if (i === n) dot.classList.add('active');
+    }
+  }
+  currentStep = n;
+  var titleEl = document.getElementById('main-app-page-title');
+  if (titleEl && STEP_TITLES[n]) titleEl.textContent = STEP_TITLES[n];
+  window.scrollTo(0, 0);
+}
+
+function goStep2() {
+  var nm = document.getElementById('childName').value.trim();
+  var yr = parseInt(document.getElementById('birthYear').value);
+  var mo = parseInt(document.getElementById('birthMonth').value);
+  var dy = parseInt(document.getElementById('birthDay').value);
+  var gend = document.querySelector('input[name="gender"]:checked');
+  var ph1 = document.getElementById('phone1').value.trim();
+  var ph2 = document.getElementById('phone2').value.trim();
+  var err = [];
+  if (!nm) err.push('نام کودک اجباری است');
+  if (!yr || yr < 1370 || yr > 1410) err.push('سال تولد باید بین ۱۳۷۰ تا ۱۴۱۰ باشد');
+  if (!mo || mo < 1 || mo > 12) err.push('ماه تولد معتبر نیست (۱ تا ۱۲)');
+  if (!dy || dy < 1 || dy > 31) err.push('روز تولد معتبر نیست (۱ تا ۳۱)');
+  if (!gend) err.push('جنسیت اجباری است');
+  if (!ph1 || ph1.length !== 11 || !ph1.startsWith('09')) err.push('شماره تماس اول معتبر نیست');
+  if (!ph2 || ph2.length !== 11 || !ph2.startsWith('09')) err.push('شماره تماس دوم معتبر نیست');
+  var errEl = document.getElementById('step1-error');
+  if (err.length) {
+    errEl.innerHTML = '<div class="alert alert-error">⚠️ ' + err.join('<br>') + '</div>';
+    return;
+  }
+  errEl.innerHTML = '';
+  goStep(2);
+}
+
+function goStep3() {
+  var social = document.querySelector('input[name="social"]:checked');
+  var rules = document.getElementById('rules-check').checked;
+  var err = [];
+  if (!social) err.push('گزینه انتشار در فضای مجازی اجباری است');
+  if (!rules) err.push('تأیید قوانین اجباری است');
+  var errEl = document.getElementById('step2-error');
+  if (err.length) {
+    errEl.innerHTML = '<div class="alert alert-error">⚠️ ' + err.join('<br>') + '</div>';
+    return;
+  }
+  errEl.innerHTML = '';
+  goStep(3);
+  initCalendar();
+}
+
+// ===== RULES SCROLL =====
+function checkRulesScroll() {
+  var box = document.getElementById('rules-box');
+  if (box.scrollTop + box.clientHeight >= box.scrollHeight - 25) {
+    scrolledRules = true;
+    document.getElementById('rules-check').disabled = false;
+    document.getElementById('rules-check-label').textContent = '✅ تمام قوانین را مطالعه کردم و می‌پذیرم';
+    document.getElementById('rules-check-wrap').style.borderColor = 'var(--pink)';
+  }
+}
+
+// ===== RADIO BUTTONS =====
+function selectRadio(name, id) {
+  document.querySelectorAll('input[name="'+name+'"]').forEach(function(r) {
+    var lbl = r.closest('.radio-btn');
+    if (lbl) lbl.classList.remove('selected');
+  });
+  var el = document.getElementById(id);
+  if (el) el.closest('.radio-btn').classList.add('selected');
+}
+
+// ===== LOAD RESERVATIONS =====
+function loadReservationsForCalendar() {
+  function doLoad() {
+    if (typeof window._fbLoadRes === 'function') {
+      window._fbLoadRes().then(function(d) { reservationsData = d || {}; });
+    }
+  }
+  if (window._fbReady) { doLoad(); }
+  else { window.addEventListener('firebase-ready', doLoad); }
+}
+
+// ===== CALENDAR (کاملاً خودنوشت — جاوااسکریپت خالص) =====
+function initCalendar() {
+  var today = getTodayJalali();
+  calYear = today[0];
+  calMonth = today[1];
+  renderCalendar();
+}
+
+function changeCalMonth(dir) {
+  calMonth += dir;
+  if (calMonth > 12) { calMonth = 1; calYear++; }
+  if (calMonth < 1)  { calMonth = 12; calYear--; }
+  selectedDate = null;
+  selectedTime = null;
+  document.getElementById('time-section').classList.add('hidden');
+  renderCalendar();
+}
+
+function renderCalendar() {
+  document.getElementById('cal-title').textContent =
+    PERSIAN_MONTHS[calMonth-1] + ' ' + toFarsiNum(calYear);
+
+  var grid = document.getElementById('cal-grid');
+  // پاک کردن روزها (نگه داشتن عناوین)
+  var dayNames = grid.querySelectorAll('.cal-day-name');
+  grid.innerHTML = '';
+  dayNames.forEach(function(dn) { grid.appendChild(dn); });
+
+  var firstDow = getDayOfWeek(calYear, calMonth, 1);
+  var daysInM  = jalaliDaysInMonth(calYear, calMonth);
+  var today    = getTodayJalali();
+
+  // سلول‌های خالی ابتدا
+  for (var e = 0; e < firstDow; e++) {
+    var emp = document.createElement('div');
+    emp.className = 'cal-day empty';
+    grid.appendChild(emp);
+  }
+
+  for (var d = 1; d <= daysInM; d++) {
+    var cell = document.createElement('div');
+    cell.className = 'cal-day';
+    cell.textContent = toFarsiNum(d);
+
+    var isPast = (calYear < today[0]) ||
+                 (calYear === today[0] && calMonth < today[1]) ||
+                 (calYear === today[0] && calMonth === today[1] && d < today[2]);
+    var dow = getDayOfWeek(calYear, calMonth, d);
+    var isFriday = (dow === 6);
+
+    if (isPast || isFriday) {
+      cell.classList.add('disabled');
+    } else {
+      var dk = calYear + '-' + pad(calMonth) + '-' + pad(d);
+      // بررسی رزروها
+      var hasConf = false, hasPend = false;
+      Object.values(reservationsData).forEach(function(r) {
+        if (r.date === dk) {
+          if (r.status === 'confirmed') hasConf = true;
+          else hasPend = true;
+        }
+      });
+      if (hasConf || hasPend) {
+        cell.classList.add('has-reserved');
+        var dot = document.createElement('div');
+        dot.className = 'dot ' + (hasConf ? 'dot-confirmed' : 'dot-pending');
+        cell.appendChild(dot);
+      }
+      if (selectedDate === dk) cell.classList.add('selected');
+      (function(dateKey) {
+        cell.onclick = function() { selectCalDate(dateKey); };
+      })(dk);
+    }
+    grid.appendChild(cell);
+  }
+}
+
+function selectCalDate(dk) {
+  selectedDate = dk;
+  selectedTime = null;
+  renderCalendar();
+  renderTimeSlots();
+  document.getElementById('time-section').classList.remove('hidden');
+  document.getElementById('step3-error').innerHTML = '';
+}
+
+function renderTimeSlots() {
+  var morning = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30'];
+  var evening = ['14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30','19:00'];
+  renderSlotGroup('morning-slots', morning);
+  renderSlotGroup('evening-slots', evening);
+}
+
+function renderSlotGroup(cid, slots) {
+  var container = document.getElementById(cid);
+  container.innerHTML = '';
+  var occupied = getOccupied(selectedDate);
+  slots.forEach(function(slot) {
+    var div = document.createElement('div');
+    div.className = 'time-slot';
+    div.textContent = slot;
+    if (occupied[slot]) {
+      div.classList.add('occupied', occupied[slot]);
+      div.textContent = slot + ' ' + (occupied[slot]==='confirmed' ? '✅' : '⏳');
+    } else {
+      if (selectedTime === slot) div.classList.add('selected');
+      (function(s) { div.onclick = function() { selectTimeSlot(s); }; })(slot);
+    }
+    container.appendChild(div);
+  });
+}
+
+function getOccupied(dk) {
+  var result = {};
+  Object.values(reservationsData).forEach(function(r) {
+    if (r.date === dk && r.time) {
+      var sm = timeToMins(r.time);
+      var dur = (r.photoCount||1) * PHOTO_DURATION;
+      for (var m = sm; m < sm + dur; m += 30) {
+        result[minsToTime(m)] = r.status === 'confirmed' ? 'confirmed' : 'pending';
+      }
+    }
+  });
+  return result;
+}
+
+function selectTimeSlot(t) {
+  selectedTime = t;
+  renderTimeSlots();
+  onPhotoCountChange();
+}
+
+function onPhotoCountChange() {
+  var cnt = parseInt(document.getElementById('photoCount').value) || 0;
+  var el  = document.getElementById('time-calc');
+  if (!selectedTime || cnt < 1) { el.classList.add('hidden'); calcPrice(); return; }
+  var sm  = timeToMins(selectedTime);
+  var em  = sm + cnt * PHOTO_DURATION;
+  el.textContent = '⏱ شروع: ' + selectedTime + ' | پایان: ' + minsToTime(em) + ' | مدت: ' + (cnt*PHOTO_DURATION) + ' دقیقه';
+  el.classList.remove('hidden');
+  calcPrice();
+}
+
+function timeToMins(t) {
+  var p = t.split(':');
+  return parseInt(p[0])*60 + parseInt(p[1]);
+}
+function minsToTime(m) {
+  return pad(Math.floor(m/60)) + ':' + pad(m%60);
+}
+
+// ===== PRICE =====
+function calcPrice() {
+  var cnt  = parseInt(document.getElementById('photoCount').value) || 0;
+  var vip  = document.getElementById('vipToggle').checked;
+  var box  = document.getElementById('price-box');
+  if (cnt < 1) { box.style.display = 'none'; return; }
+  var base = cnt * PRICE_PER_PHOTO;
+  var vipE = vip ? cnt * VIP_PRICE : 0;
+  var tot  = base + vipE;
+  var fin  = discountApplied ? Math.round(tot * (1 - discountPct/100)) : tot;
+  document.getElementById('price-original').textContent =
+    discountApplied ? 'قیمت اصلی: ' + formatPrice(tot) + ' تومان' : '';
+  document.getElementById('price-final').textContent = formatPrice(fin) + ' تومان';
+  document.getElementById('price-note').textContent =
+    toFarsiNum(cnt) + ' عکس' + (vip ? ' + VIP' : '') +
+    (discountApplied ? ' | تخفیف ' + toFarsiNum(discountPct) + '٪' : '');
+  box.style.display = 'block';
+}
+
+// ===== DISCOUNT =====
+function applyDiscount() {
+  var code = document.getElementById('discountCode').value.trim().toUpperCase();
+  var valid = {'FERESHTE10':10,'ANGEL10':10,'PHOTO10':10,'KIDS10':10,'VIP20':20};
+  var msgEl = document.getElementById('discount-msg');
+  if (valid[code]) {
+    discountApplied = true;
+    discountPct = valid[code];
+    msgEl.innerHTML = '<div class="alert alert-success mt-1">✅ کد تخفیف ' + toFarsiNum(discountPct) + '٪ اعمال شد!</div>';
+  } else {
+    discountApplied = false;
+    discountPct = 0;
+    msgEl.innerHTML = '<div class="alert alert-error mt-1">❌ کد تخفیف نامعتبر است</div>';
+  }
+  calcPrice();
+}
+
+// ===== PAYMENT =====
+function copyCard() {
+  if (navigator.clipboard) navigator.clipboard.writeText('5022291517632590');
+  alert('شماره کارت کپی شد!\n5022-2915-1763-2590');
+}
+function togglePaymentSection() {
+  var checked = document.getElementById('payment-check').checked;
+  document.getElementById('receipt-section').classList.toggle('hidden', !checked);
+}
+function switchTab(t) {
+  document.getElementById('tab-img').classList.toggle('active', t==='img');
+  document.getElementById('tab-text').classList.toggle('active', t==='text');
+  document.getElementById('receipt-img-section').classList.toggle('hidden', t!=='img');
+  document.getElementById('receipt-text-section').classList.toggle('hidden', t!=='text');
+}
+
+// ===== SUBMIT BOOKING =====
+async function submitBooking() {
+  if (!checkOnline()) return;
+  var err = [];
+  if (!selectedDate) err.push('لطفاً تاریخ انتخاب کنید');
+  if (!selectedTime) err.push('لطفاً ساعت انتخاب کنید');
+  var cnt = parseInt(document.getElementById('photoCount').value);
+  if (!cnt || cnt < 1) err.push('تعداد عکس اجباری است');
+  if (err.length) {
+    document.getElementById('step3-error').innerHTML =
+      '<div class="alert alert-error">⚠️ ' + err.join('<br>') + '</div>';
+    return;
+  }
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ در حال ثبت...';
+  var hasPaid = document.getElementById('payment-check').checked;
+  var data = {
+    childName:   document.getElementById('childName').value.trim(),
+    birthYear:   document.getElementById('birthYear').value,
+    birthMonth:  document.getElementById('birthMonth').value,
+    birthDay:    document.getElementById('birthDay').value,
+    gender:      (document.querySelector('input[name="gender"]:checked')||{}).value,
+    phone1:      document.getElementById('phone1').value.trim(),
+    phone2:      document.getElementById('phone2').value.trim(),
+    snap:        (document.querySelector('input[name="snap"]:checked')||{}).value,
+    notes:       document.getElementById('notes').value.trim(),
+    socialMedia: (document.querySelector('input[name="social"]:checked')||{}).value,
+    date:        selectedDate,
+    time:        selectedTime,
+    photoCount:  cnt,
+    vip:         document.getElementById('vipToggle').checked,
+    discountCode:    document.getElementById('discountCode').value.trim(),
+    discountApplied: discountApplied,
+    hasPaid:     hasPaid,
+    receiptText: hasPaid ? document.getElementById('receiptText').value.trim() : '',
+    status:      hasPaid ? 'confirmed' : 'pending',
+    createdAt:   new Date().toISOString()
+  };
+  try {
+    var key = await waitForFb('_fbSaveRes')(data);
+    reservationsData[key] = data;
+    var dp = data.date.split('-');
+    document.getElementById('success-info').innerHTML =
+      '<p>👶 <strong>نام کودک:</strong> ' + data.childName + '</p>' +
+      '<p>📅 <strong>تاریخ:</strong> ' + dp[0]+'/'+dp[1]+'/'+dp[2] + '</p>' +
+      '<p>⏰ <strong>ساعت:</strong> ' + data.time + '</p>' +
+      '<p>📷 <strong>تعداد عکس:</strong> ' + toFarsiNum(data.photoCount) + ' عکس</p>' +
+      '<p>⭐ <strong>VIP:</strong> ' + (data.vip?'بله':'خیر') + '</p>' +
+      '<p>💰 <strong>وضعیت:</strong> ' + (data.status==='confirmed'?'✅ تأیید شده':'⏳ در انتظار تأیید') + '</p>';
+    goStep(4);
+  } catch(e) {
+    document.getElementById('step3-error').innerHTML =
+      '<div class="alert alert-error">❌ خطا در ذخیره‌سازی: ' + e.message + '</div>';
+    btn.disabled = false;
+    btn.textContent = '✅ ثبت نهایی نوبت';
+  }
+}
+
+// ===== ADMIN =====
+async function adminLogin() {
+  var pass  = document.getElementById('admin-pass-input').value;
+  var errEl = document.getElementById('admin-login-error');
+  errEl.innerHTML = '<div class="alert alert-warning">⏳ در حال بررسی...</div>';
+  try {
+    var cp = await waitForFb('_fbLoadPass')();
+    if (pass === cp) {
+      adminLoggedIn = true;
+      errEl.innerHTML = '';
+      document.getElementById('admin-login').style.display = 'none';
+      loadAdminPanel();
+    } else {
+      errEl.innerHTML = '<div class="alert alert-error">❌ رمز اشتباه است</div>';
+    }
+  } catch(e) {
+    errEl.innerHTML = '<div class="alert alert-error">❌ خطا در اتصال: ' + e.message + '</div>';
+  }
+}
+
+function adminLogout() {
+  adminLoggedIn = false;
+  hideAllPages();
+  var wp = document.getElementById('welcome-page');
+  wp.classList.add('show');
+  wp.style.display = 'flex';
+}
+
+function loadAdminPanel() {
+  hideAllPages();
+  document.getElementById('admin-panel').style.display = 'block';
+  // Load pricelist for admin editing
+  function loadPL() {
+    if (typeof window._fbGetPricelist === 'function') {
+      window._fbGetPricelist().then(function(data) {
+        pricelistData = data || {};
+        renderAdminPricelist();
+      }).catch(function(){ renderAdminPricelist(); });
+    }
+  }
+  if (window._fbReady) loadPL(); else window.addEventListener('firebase-ready', loadPL);
+
+  function startListen() {
+    window._fbListenRes(function(data) {
+      reservationsData = data || {};
+      renderAdminTable(data || {});
+      var vals  = Object.values(data || {});
+      var total = vals.length;
+      var conf  = vals.filter(function(r) { return r.status === 'confirmed'; }).length;
+      document.getElementById('stat-total').textContent     = toFarsiNum(total);
+      document.getElementById('stat-confirmed').textContent = toFarsiNum(conf);
+      document.getElementById('stat-pending').textContent   = toFarsiNum(total - conf);
+    });
+  }
+  if (typeof window._fbListenRes === 'function') { startListen(); }
+  else {
+    var tries = 0, iv = setInterval(function() {
+      if (typeof window._fbListenRes === 'function') { clearInterval(iv); startListen(); }
+      else if (++tries > 30) {
+        clearInterval(iv);
+        document.getElementById('res-tbody').innerHTML =
+          '<tr><td colspan="9" style="text-align:center;padding:20px;color:red">❌ خطا در اتصال به Firebase</td></tr>';
+      }
+    }, 200);
+  }
+}
+
+function renderAdminTable(data) {
+  var tbody = document.getElementById('res-tbody');
+  var rows  = Object.entries(data);
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:20px;color:#999">هنوز رزروی ثبت نشده است</td></tr>';
+    return;
+  }
+  rows.sort(function(a,b) { return (b[1].createdAt||'').localeCompare(a[1].createdAt||''); });
+  tbody.innerHTML = rows.map(function(entry, i) {
+    var id = entry[0], r = entry[1];
+    var badge = r.status === 'confirmed'
+      ? '<span class="badge badge-confirmed">✅ تأیید شده</span>'
+      : '<span class="badge badge-pending">⏳ در انتظار</span>';
+    var act = r.status !== 'confirmed'
+      ? '<button class="btn btn-primary btn-sm" onclick="confirmReservation(\''+id+'\')">تأیید</button>'
+      : '-';
+    return '<tr>' +
+      '<td>' + toFarsiNum(i+1) + '</td>' +
+      '<td>' + (r.childName||'-') + '</td>' +
+      '<td>' + (r.date||'-') + '</td>' +
+      '<td>' + (r.time||'-') + '</td>' +
+      '<td>' + toFarsiNum(r.photoCount||1) + '</td>' +
+      '<td>' + (r.vip ? '⭐ بله' : 'خیر') + '</td>' +
+      '<td>' + (r.hasPaid ? '✅' : '❌') + '</td>' +
+      '<td>' + badge + '</td>' +
+      '<td>' + act + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+async function confirmReservation(id) {
+  if (!confirm('آیا این نوبت تأیید شود؟')) return;
+  var btn = document.querySelector('button[onclick="confirmReservation(\''+id+'\')"]');
+  if (btn) { btn.disabled = true; btn.textContent = '...'; }
+  try {
+    await waitForFb('_fbConfirmRes')(id);
+    if (btn) { btn.textContent = '✅ تأیید شد'; btn.style.background = 'var(--success)'; }
+  } catch(e) {
+    alert('خطا: ' + e.message);
+    if (btn) { btn.disabled = false; btn.textContent = 'تأیید'; }
+  }
+}
+
+async function changeAdminPass() {
+  var p     = document.getElementById('new-pass').value.trim();
+  var msgEl = document.getElementById('pass-msg');
+  if (!p || p.length < 6) {
+    msgEl.innerHTML = '<div class="alert alert-error">⚠️ رمز باید حداقل ۶ کاراکتر باشد</div>';
+    return;
+  }
+  msgEl.innerHTML = '<div class="alert alert-warning">⏳ در حال ذخیره...</div>';
+  try {
+    await waitForFb('_fbSetPass')(p);
+    msgEl.innerHTML = '<div class="alert alert-success">✅ رمز با موفقیت تغییر کرد</div>';
+    document.getElementById('new-pass').value = '';
+    setTimeout(function() { msgEl.innerHTML = ''; }, 3000);
+  } catch(e) {
+    msgEl.innerHTML = '<div class="alert alert-error">❌ خطا: ' + e.message + '</div>';
+  }
+}
+
+// ===== HELPER: منتظر Firebase بمان =====
+function waitForFb(fnName) {
+  return function() {
+    var args = arguments;
+    if (typeof window[fnName] === 'function') {
+      return window[fnName].apply(null, args);
+    }
+    return new Promise(function(resolve, reject) {
+      var tries = 0;
+      var iv = setInterval(function() {
+        if (typeof window[fnName] === 'function') {
+          clearInterval(iv);
+          window[fnName].apply(null, args).then(resolve).catch(reject);
+        } else if (++tries > 40) {
+          clearInterval(iv);
+          reject(new Error('Firebase آماده نیست. لطفاً صفحه را رفرش کنید.'));
+        }
+      }, 200);
+    });
+  };
+}
+
+// ===== UTILS =====
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function toFarsiNum(n) {
+  return ('' + n).replace(/\d/g, function(d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+}
+function formatPrice(n) {
+  return n.toLocaleString('fa-IR');
+}
+</script>
+
+</body></html>
